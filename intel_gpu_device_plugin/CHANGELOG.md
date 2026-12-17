@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/emil-jacero/opm-modules/compare/modules/intel_gpu_device_plugin/v1.0.2...modules/intel_gpu_device_plugin/v1.1.0) (2026-12-17)
+
+
+### Features
+
+* **deps:** build the modules on core 1.2.0 ([#9](https://github.com/emil-jacero/opm-modules/issues/9)) ([04fffd8](https://github.com/emil-jacero/opm-modules/commit/04fffd82b2b601fa45dce07ef520389c7250bf52))
+
 ## [1.0.2](https://github.com/emil-jacero/opm-modules/compare/modules/intel_gpu_device_plugin/v1.0.1...modules/intel_gpu_device_plugin/v1.0.2) (2026-09-30)
 
 
