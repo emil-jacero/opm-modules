@@ -69,3 +69,40 @@ What the checks printed:
 
 No doc changed: the slice already corrected every sentence that the design names, and the docs
 writer found no other sentence that the move made false inside the limits of the design.
+
+## Fix round
+
+Base: main (every diff used `origin/main` at `072077c`)
+
+The first verify pass held one finding.
+
+- D1, the docs check: `fileflows/module.cue:81` cited `#NameType` at `core/src/types.cue:10`.
+  That line held `#NameType` in core 2.0.0-beta.1, and holds `#LabelsAnnotationsType` in core
+  1.2.0. Route: Fix. The citation now names line 13, where core 1.2.0 holds `#NameType`.
+- The same stale text in the diff: `fileflows/components.cue:549` cited
+  `core/src/module_instance.cue:79-94`. The cited lines moved down by one line in core 1.2.0, so
+  the citation now names 80-95, with the same content.
+- Left as they are, because they were false already in core 2.0.0-beta.1 and the move did not
+  make them false: `fileflows/module.cue:40` (`module_instance.cue:68-74`) and
+  `fileflows/module.cue:390` (`component.cue:13`). They are leads.
+
+Commit: `813d4ea` docs(fileflows): cite the core 1.2.0 lines in two comments. Only the line
+numbers of two comments changed.
+
+Leads of the first pass, kept for the owner:
+
+- Suggestion S1: task 1.10 names a commit type, `feat(deps)`.
+- The core and catalog versions now stand in six READMEs, so the next move of core edits each
+  of them again.
+- `AGENTS.md` names `task deps:update` committed as `fix(deps)` for a fleet-wide bump, and the
+  new point describes a move that this change commits as `feat(deps)`.
+- Sentences that are wrong on the catalog alone stay, by the non-goals of the design.
+- The tasks `vet` and `fmt` of `Taskfile.yml` do not collect the exit code of each module.
+- An empty `openspec/specs/` folder stands in the working tree. Git does not track it.
+
+Project rules: i2c.yaml repo.rules.commit, i2c.yaml repo.rules.release, AGENTS.md ## Text rules
+Check command: `task check:commit`, exit 0 at the fix commit.
+
+### Answers
+
+None.
