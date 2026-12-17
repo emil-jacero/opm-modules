@@ -31,7 +31,7 @@ repo:
       - revert
       scope: "a scope always: the module directory for a change of one module (`feat(jellyfin): ...`), `deps` for a pin bump. Leave it out only when the change spans the whole repo, such as a repo-wide docs or CI change. A scope is more important than a type for a later reader, so make it clear."
       subject: "lowercase, imperative mood, no period at the end, under 72 characters."
-      body: "no body. A body is only for an unusual case: a subtle reason that the diff does not show, context that would otherwise be lost, or what an operator of a module must change. A squash merge here keeps the commit message, so a body reaches `main` and the changelog: write it for that reader and keep `Body traps:`."
+      body: "no body. A body is only for an unusual case: a subtle reason that the diff does not show, context that would otherwise be lost, or what an operator of a module must change. A squash merge here keeps the commit message, so a body reaches `main`. It does not reach a changelog, which holds the title alone. Keep `Body traps:`, because the release tool parses every body."
       tests_commit: "`test(<scope>): <what the tests cover>`."
     release:
       release_tool: "release-please, with one config for all modules and one combined release pull request. It runs in the release workflow with the plain workflow token, not with a GitHub App."
