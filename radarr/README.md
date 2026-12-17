@@ -3,7 +3,7 @@
 Single stateful component: a config PVC, optional library and download mounts, a web
 Service, health checks and an optional Gateway API HTTPRoute.
 
-`opmodel.dev/modules/radarr@v2` · pins `catalogs/opm@v2.0.0-alpha.2` + `core@v2.0.0-alpha.4`.
+`jacero.se/modules/radarr@v1` · builds on `opmodel.dev/catalogs/opm@v4` from 4.9.0 + `opmodel.dev/core@v1` from 1.2.0.
 
 The **`sonarr`** module is this module with a different name, port, image and env prefix.
 They are kept structurally identical — see [Sibling module](#sibling-module).

@@ -104,7 +104,7 @@ Renders a DaemonSet plus a ClusterIP Service on port 9100 with its port named `m
 ```
 intel_gpu_exporter/
 ├── cue.mod/module.cue    # CUE dependencies
-├── identity/identity.cue # module path + version (core v2 identity package)
+├── identity/identity.cue # module path + version (the identity package)
 ├── module.cue            # metadata + #config schema
 ├── components.cue        # DaemonSet + Service
 └── README.md

@@ -19,6 +19,13 @@ cue mod get jacero.se/modules/jellyfin@v1
 
 The same mapping goes into an opm-operator `--registry` flag or `~/.opm/config.cue`.
 
+A module of this fleet builds on core major 1 from the release whose changelog entry reads
+`build the modules on core 1.2.0`. Such a release needs tools on core major 1: the opm CLI
+1.0.0-beta.15 or later, and in a cluster the OPM controller 1.0.0-beta.11 or later with a
+Platform on `opmodel.dev/catalogs/opm` 4.9.0 or later. An instance package that takes it pins
+the catalog 4.9.0 or later and imports core at major 1. An older opm CLI stops on such a
+release with `import failed`.
+
 ## Module anatomy
 
 ```text

@@ -3,7 +3,7 @@
 Single stateful component: a config PVC, an optional downloads mount, a web Service, health
 checks and an optional Gateway API HTTPRoute.
 
-`opmodel.dev/modules/sabnzbd@v2` · pins `catalogs/opm@v2.0.0-alpha.2` + `core@v2.0.0-alpha.4`.
+`jacero.se/modules/sabnzbd@v1` · builds on `opmodel.dev/catalogs/opm@v4` from 4.9.0 + `opmodel.dev/core@v1` from 1.2.0.
 
 Shares the identity model of the `radarr` / `sonarr` modules — `USER nobody:nogroup`, no
 PUID/PGID, no s6-overlay, so identity is `runAsUser`/`runAsGroup`/`fsGroup` and no root init

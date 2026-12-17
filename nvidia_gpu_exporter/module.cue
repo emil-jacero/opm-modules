@@ -45,7 +45,7 @@ package nvidia_gpu_exporter
 
 import (
 	id "jacero.se/modules/nvidia_gpu_exporter/identity"
-	m "opmodel.dev/core@v2"
+	m "opmodel.dev/core@v1"
 	res "opmodel.dev/catalogs/opm/resources/v1beta1"
 )
 
