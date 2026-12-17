@@ -1,0 +1,11 @@
+{
+  "plan": {
+    "outcome": "reviewed",
+    "source": "criteria",
+    "criteria": ["assumption", "contract"],
+    "reason": "A published module is a public contract, and the change releases 12 new minors. The plan rests on choices that no answer of the owner covered: the wait for the public web_app release, the whole-sentence text corrections, and the form of the pins in the READMEs.",
+    "result": "approve",
+    "comments": [],
+    "datetime": "2026-12-17T10:49:53Z"
+  }
+}
