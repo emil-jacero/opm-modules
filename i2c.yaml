@@ -1,0 +1,76 @@
+version: 4
+
+global:
+  plannotator: 'on'
+  autonomy: run
+repo:
+  specs: 'off'
+  tracker:
+    kind: issues
+    place: "emil-jacero/opm-modules"
+  side_steps: 'on'
+  gates:
+    plan: 'on'
+    result: 'on'
+  commands:
+    check: "task check:commit"
+  rules:
+    commit:
+      form: "Conventional Commits, `type(scope): description`."
+      types:
+      - feat
+      - fix
+      - refactor
+      - docs
+      - chore
+      - test
+      - style
+      - ci
+      - build
+      - perf
+      - revert
+      scope: "a scope always: the module directory for a change of one module (`feat(jellyfin): ...`), `deps` for a pin bump. Leave it out only when the change spans the whole repo, such as a repo-wide docs or CI change. A scope is more important than a type for a later reader, so make it clear."
+      subject: "lowercase, imperative mood, no period at the end, under 72 characters."
+      body: "no body. A body is only for an unusual case: a subtle reason that the diff does not show, context that would otherwise be lost, or what an operator of a module must change. A squash merge here keeps the commit message, so a body reaches `main` and the changelog: write it for that reader and keep `Body traps:`."
+      tests_commit: "`test(<scope>): <what the tests cover>`."
+    release:
+      release_tool: "release-please, with one config for all modules and one combined release pull request. It runs in the release workflow with the plain workflow token, not with a GitHub App."
+      releases: "the type follows what ships, not the kind of edit. `feat`, `fix`, `perf` and `revert` release each module whose directory the commit touches: `feat` a minor, the others a patch. `docs`, `refactor`, `style`, `test`, `ci`, `build` and `chore` never release, unless the commit is breaking: a `!` in the title releases a major with any type, and moves the path major of the module with it."
+      title_check: "No title check."
+      typing: "the type follows what ships. (1) A bump of a pin in the `cue.mod` of a module is `fix(deps)`, or `feat(deps)` when the operators gain something from the new version: it releases every module it touches. (2) A bump of a tool that only CI installs (the opm CLI or the CUE version in a workflow) is `ci(deps)` and releases nothing. (3) Never use `chore` for a bump, and never mix a module pin and a CI tool in one commit. (4) The commit that records the owner gates of a change ships nothing, so give it a type that never releases. (5) Pick the type of a slice commit and of a fix commit of a build the same way, by what the commit makes the release tool ship."
+      squash_commit: "a pull request is merged as a squash. The host settings give the squash commit the commit title and the commit message for a pull request of one commit, and the pull request title with the commit messages for a pull request of several commits. So a footer in a branch commit reaches `main`."
+      breaking_footer: "a breaking change is `!` in the pull request title and in the commit title. Its exact `BREAKING CHANGE:` footer goes in a fenced block in the pull request body, and the merge passes the same text as the squash message, `gh pr merge <n> --squash --body-file <file>`. Search the footer for `@` before the merge."
+      body_traps: "release-please parses every commit body that reaches `main`. No body line may start, at column 0, with an identifier followed by `(`, such as `word(`: when the `(` does not close on that line, or the parentheses nest, release-please drops the whole commit, footer included. A column-0 body line in header form (`fix(x): ...`) counts as a commit of its own."
+      forced_version: "a forced version is `release-as` on the package in `release-please-config.json`, set by a normal pull request and removed by the next pull request once that release is cut, because it pins every later release while it stays. release-please opens a release pull request only for a releasable commit that touches the directory of the module."
+      tags: "tags are immutable. Never move, delete or re-create a tag, and never tag by hand: release-please creates every tag (`modules/<name>/v<version>`). A version on the registry is never overwritten either. A commit that landed in the wrong release is not fixed by re-tagging: land the fix as a releasable commit, so that release-please cuts the next version."
+      publishing: "CI publishes. The release workflow writes each new version into `identity/identity.cue` on the release pull request, and after the merge the publish job pushes every module whose version the registry does not hold. Publish nothing by hand. A publish to a local registry is allowed only when the owner asks for it in the current prompt."
+    pull_request:
+      word_cap: 250
+      not_counted: "fenced code, URLs, trailer lines (`Co-Authored-By: ...`) and the breaking footer block."
+      style: "ASD-STE100 Simplified Technical English. Short sentences: at most 20 words in a step the reviewer must do, at most 25 elsewhere. One idea per sentence, one topic per paragraph. Active voice, simple tenses. One meaning per word, no idioms. No hedging: no `should`, `may`, `might`, `could` or `probably`; state the fact or the condition. No contractions, no `e.g.`, `i.e.` or `etc.`. Describe the change, not the author. Code, paths, commands and identifiers in backticks, quoted error text, fenced code, URLs and trailer lines stay as they are."
+      exempt: "a body that release-please or Dependabot writes."
+      added:
+      - "A body never holds a list of the commits, a \"Not in this change\" section unless someone asked, a list of tests or gates (name a test only when the reviewer must act on it), a file-by-file walkthrough, a restatement of the title, a summary of what the code plainly does, or a generated checklist. When a change needs more than the cap, the explanation belongs in a design document or an OpenSpec change: link it."
+    merge: |-
+      Every merge is a plain squash, `gh pr merge <n> --squash --match-head-commit <sha>`, where the sha is the head that the merger saw green. Never use `--admin`. Never merge past a red or missing `Validate modules` check. A breaking footer is passed as `Breaking footer:` says.
+
+      The owner merges every pull request, apart from three cases:
+
+      1. Own pull request: the agent merges a pull request that it opened when `Validate modules` is green, verify has passed, every review finding on the pull request is closed, the title and the body keep the text rules, the title type does not release (see `Releases:`), and the title has no `!`.
+      2. Release-please pull request: the agent merges it when all of these hold:
+         - The pull request lists the change that merged. A hidden `ci` or `chore` commit never refreshes it.
+         - `Validate modules` is green on the current head.
+         - It holds the identity-advance commit (`chore: advance identity.Version to the released versions`) whenever a version moves.
+         - Every commit on the pull request comes from the workflow bot (`github-actions[bot]`). Check it with:
+
+           ```bash
+           gh pr view <N> --json commits \
+             --jq '.commits[] | .oid[0:7] + " " + (.authors | map(.login) | join(",")) + " " + .messageHeadline'
+           ```
+
+           Any other commit means the head is not what the release workflow wrote: do not merge, and find out who pushed it.
+
+         After the merge, the agent confirms each tag and each published module.
+      3. The owner's word: the owner tells the agent to merge one named pull request that would wait for the owner. That word covers that pull request only.
+    decision_records:
+      decision_home: "the repo has no `adr/` folder. An ADR-sized decision goes, on the owner's yes and at once, into `DESIGN_PATTERNS.md` (a rule or a pattern of the fleet) or into the `DEPLOYMENT_NOTES.md` of the module (a pitfall of that module). A decision is never only in the design of a change, because that is archived with the change. Also list the decision in the Durable decisions section of the change design."

@@ -1,0 +1,242 @@
+schema: module-change
+
+context: |
+  Verify: when you verify a change, also apply every rule in `openspec/verify.md`, in the same run
+  and the same report. OpenSpec never writes that file.
+
+  Owner gates: apply them with the `idea-to-code:owner-gate` skill.
+
+  # Module Fleet Development Constitution
+
+  This repo holds a personal fleet of OPM module definitions, one CUE module per directory,
+  published as `jacero.se/modules/<name>` at its major. A module is a CONSUMER of the
+  published contracts (`opmodel.dev/core`, `opmodel.dev/catalogs/*`); it defines no core
+  constructs and no catalog members. Pure CUE, no Go. `main` is the only line, and it
+  publishes on push.
+
+  ### I. The Module Is a Published Artifact
+  Each module is released independently by release-please and pushed by `opm module publish`
+  from the committed tree. What an operator pinned cannot change under them.
+  - `identity/identity.cue` is written only by `opm module version set`; dependency pins only
+    by `cue mod get <path>@v<N>` and `cue mod tidy` inside the module. Never hand-edit either.
+  - Release class is decided per module by the conventional commit that touches it; a commit
+    spanning several module directories bumps each of them.
+  - A removed or renamed `#config` field, a changed default an operator relies on, or a
+    rendered object that changes kind or name is `feat!:`. It moves the path major of the
+    module, which is a separate, deliberate decision a proposal MUST name.
+  - Never publish by hand; CI publishes on release. The only exception is a local-registry
+    publish the user explicitly asks for in the current prompt.
+
+  ### II. The Definition Is the Spec
+  A module's contract is `module.cue` (`#config` plus doc comments), `README.md` and the
+  manifests its components render. This workspace has no specs artifact: no `openspec/specs/`,
+  never a `specs/` directory inside a change, and every `.openspec.yaml` carries
+  `skip_specs: true`. The proposal's **Before / After** CUE block is the review surface.
+  A decision a FUTURE author or operator needs lands in `DESIGN_PATTERNS.md`, the module's
+  `DEPLOYMENT_NOTES.md` or `AGENTS.md` before the change is archived; `design.md` § Durable
+  decisions declares it. An archived change is never the only home of a rule.
+
+  ### III. Catalog First
+  Build components from `opmodel.dev/catalogs/opm` abstraction members; the `k8s-*` raw family
+  is a last resort a proposal MUST justify. If the catalog cannot express what a module needs,
+  the fix is a change of the catalog, never a workaround baked into the module. Follow
+  `DESIGN_PATTERNS.md`; a shape used by more than one module lands there or is not a pattern.
+  Constraints go in `#config` where CUE checks them, not in README prose; derived values are
+  computed, never authored twice.
+
+  ### IV. Fleet Consistency
+  One style across the fleet so a reader of one module can read all of them: the standard file
+  layout, registration in `release-please-config.json` and `.release-please-manifest.json`,
+  `language: version: "v0.17.0"`, and the shape the neighbouring modules already use over a
+  locally cleverer one.
+
+  ### V. Simplicity & YAGNI
+  Every `#config` field is a support obligation to every operator who might set it. Start with
+  the simplest `#config` a real deployment needs; a knob nothing configures is surface without a
+  consumer. Leave it out.
+
+  ### VI. Mergeable Sections (Iterative & Incremental Delivery)
+  A change is delivered as the sections of its `tasks.md` (`## N. Title` headings with `N.M`
+  checkboxes). Two invariants hold at every section boundary; they replace any size limit on
+  the change itself.
+  A section is one module, or one pattern applied across modules. A pull request lands as
+  one squash commit, so the title of the pull request is the one conventional commit that
+  release-please reads, and its type is chosen for every module directory it touches.
+  - **Every merge leaves `main` releasable.** A section MUST end green under the validation
+    gates. Nothing that would break `main` is carried across a section boundary.
+  - **Work survives a session boundary.** The code commit of a section is the pause point: a session that
+    stops there leaves checked boxes and a clean tree, and the next session resumes by running `/idea-to-code:build` again.
+  - One PR per change, one commit per section, is the default. Settle an unverified assumption before the change is proposed, never in a spike section.
+  - **WARNING & BLOCK**: when a request cannot be cut into sections that each satisfy both
+    invariants, the Agent MUST warn, block, and propose a split
+    into sequential changes (Execution Gate).
+
+  ### VII. No Enhancement References In Comments
+  A module here is read by people with no access to the OPM enhancements store, so a
+  comment citing "enhancement 0010" or "enhancement 0011" names nothing they can look up.
+  State the rule itself, not the id that records it. Scaffolded headers inherit from the CLI
+  templates, which carry no reference; if a fresh tree arrives with one, strip it.
+
+  ## Execution Gate (Agent Directive)
+  Before beginning ANY implementation, the Agent MUST evaluate the request against the
+  "Mergeable Sections" principle. Block only when the request cannot be cut into sections that
+  each end green and leave `main` releasable. In that case the Agent MUST reply with:
+  "🛑 **Scope Warning**: This request does not cut into mergeable sections. I
+  suggest we split it into the following changes: [list the changes, each cut into sections that
+  leave main releasable]. Should we start with the first?"
+
+  ## Everything Else Lives in AGENTS.md
+  Commands, CUE style, commit conventions and the attribution and `@name` rules are in
+  `AGENTS.md`, loaded in every session and not repeated here. Artifact-level requirements are in
+  the `rules` below and the schema's per-artifact `instruction`.
+
+rules:
+  proposal:
+    - "Focus: WHY we're doing this, WHAT's in/out of scope"
+    - "Updates when: Scope changes, intent clarifies, approach fundamentally shifts"
+    - Group What Changes by module directory and state the release class (`feat:` / `fix:` /
+      `feat!:`) per module; a commit touching several module directories bumps each of them.
+    - State whether any module's path major moves.
+    - Breaking changes MUST be called out explicitly with the operator's migration cost — a
+      changed default, a renamed `#config` field or a rendered object that changes kind or
+      name counts as breaking even when nothing is removed.
+    - The Before / After section MUST show the `#config` and component CUE shape, not a prose
+      description (Principle II). "none" is the Before of a new module. Add the rendered
+      object's shape when rendering changes.
+    - The Catalog contract section MUST name the core and catalog versions required, whether
+      a pin must move first, and any catalog member the change needs that does not
+      exist yet (Principle III).
+    - Any use of a `k8s-*` passthrough member MUST be justified against Principle III.
+    - Additions to `#config` MUST justify themselves against Principle V.
+    - Scope MUST cut into tasks.md sections, each ending green and leaving
+      `main` releasable on its own (Principle VI).
+    - "Delivery mode: one PR per change is the default and needs no statement. When the sections
+      need different release types, or a consumer must pick up a published version mid-change,
+      add exactly one line to the proposal,
+      `Delivery: one PR per section (<reason>)`, and the change
+      ships section by section. In that mode the change stays active on main between PRs."
+    - "Never add a Capabilities section and never create a `specs/` directory; the change's `.openspec.yaml` MUST carry `skip_specs: true` (Principle II)."
+    - "If the change has no spec delta, write `skip_specs: true` in `.openspec.yaml`."
+    # Flow: user stories.
+    - "Add a `## User stories` list of at most about seven lines, one story per line:
+      `As a <actor>, I want <feature>, so that <benefit>`. A change with no user-visible
+      behaviour has no list."
+
+  design:
+    - "Focus: HOW we'll implement it technically"
+    - "Updates when: Implementation reveals better approach, constraints change"
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY).
+    - MUST include a "Research & Decisions" section when exploration was done.
+    # Every entry in a rules list MUST be a plain string. OpenSpec drops
+    # the WHOLE artifact's rules with `Rules for 'design' must be an array of
+    # strings, ignoring this artifact's rules` if any entry is a mapping — so
+    # the familiar `- Format: |` block silently disables every design rule
+    # beside it. Keep this one a block scalar, not a `Format:` key.
+    - |
+      Format for that section:
+
+      ## Research & Decisions
+
+      ### [Topic]
+      **Context**: [Why this decision was needed]
+      **Explored**: [What was investigated - link to exploration notes]
+      **Decision**: [Chosen option]
+      **Rationale**: [Why this option was selected]
+    - Show the CUE, not a description of the CUE — the component's shape is the design.
+    - Name every module directory and file the change touches, and the `DESIGN_PATTERNS.md`
+      patterns it uses or deviates from.
+    - Call out any change to a `#config` field's default, requiredness or closedness, and any
+      change to a rendered object's kind, name or selector — these break running instances in
+      ways an added optional field does not.
+    - MUST include a "Durable decisions" section naming where each promoted decision lands
+      (`DESIGN_PATTERNS.md`, `<module>/DEPLOYMENT_NOTES.md`, `AGENTS.md`), or "None."
+    # Flow: the Slices section. The build reads it, slice by slice.
+    - "End the design with a `## Slices` section. It holds one block per slice, headed
+      `### S<n>: <name>`, with exactly six fields, one per line: `Delivers:` (the scenarios the
+      slice makes true), `Seam:` (the name of each row of the seam map that its tests go through,
+      word for word, with a semicolon between two names), `May affect:` (the paths of the existing
+      test files that the slice may break, or `none`), `Depends on:` (the slices it needs first,
+      or `none`), `Done when:` (one checkable sentence, which gets a test too) and `Evidence:`
+      (each evidence file the slice rests on, as a path inside the change folder with what it
+      settles and the words `outside tool` where it fits, or `none`)."
+    # Flow: the four sections of the design.
+    - "Before the `## Slices` section, write four sections in this order: `## Seam map`,
+      `## Interface sheet`, `## Libraries` and `## Docs`. The first line of each names the level
+      that settled it. `skills/idea/SECTIONS.md` of the Idea to Code plugin gives the form of each."
+    - "Every slice is a real slice that leaves the tests green. None is a try-out or a spike:
+      an open assumption is settled before the change is proposed."
+    - "A small change (one repo, at most two task sections) needs no Slices section, and may
+      have no design at all. A small change that adds a library or changes a version has a
+      design with the Libraries section."
+    - "A `Done when:` line covers each user story."
+
+  tasks:
+    - "Focus: STEPS to take for implementation"
+    - "Updates when: Tasks complete, new tasks discovered, blockers identified"
+    - "CRITICAL: Cut the change into sections, each a coherent unit that
+      leaves main releasable by itself. If a section cannot end green on its
+      own, split into a new OpenSpec change. Settle an unverified assumption before the change is proposed, never in a spike section."
+    - Within a slice's section, order tasks by module directory; a fleet-wide change orders them by file or pattern instead.
+    - A dependency bump is a `cue mod get <path>@v<N>` and `cue mod tidy` task run inside the
+      module, never a hand edit of `cue.mod/module.cue`.
+    - A new module includes `opm mod init`, `README.md`, and registration in
+      `release-please-config.json` plus `.release-please-manifest.json`.
+    - Include one task per durable decision in design.md that lands it in `DESIGN_PATTERNS.md`,
+      `DEPLOYMENT_NOTES.md` or `AGENTS.md`.
+    - Include the validation gates (`task check`, then `opm module publish ./<name> --dry-run` per touched module) in every section, not as a
+      trailing section; cross-cutting checks (fleet-wide renders) go into the last real section.
+    - "No delivery operation is allowed in tasks.md: no committing, pushing,
+      branching, opening or merging PRs, tagging, cutting releases, and no commit-message or
+      PR-body hygiene checks. Everything past the commit happens under the repo's normal git
+      workflow (one PR per change by default; one PR per section only when the proposal says
+      so). Sole exception: a change whose stated deliverable is itself a release or publishing
+      operation; there those steps ARE the implementation."
+    # Flow: one task section per slice.
+    - "Write one `## N.` section per slice: section N holds every task of slice S<n> and
+      nothing else. Number the tasks N.1, N.2 and so on."
+    - "Put an extra line of a section directly under its `## N.` heading, never as a plain line
+      after a checkbox."
+    # Flow: the seam of a change with no Slices section.
+    - "In a change with no Slices section, put each slice's seam on a `Seam:` line
+      directly under its `## N.` heading."
+    - "In a change with no Slices section, put the `Evidence:` line of each slice directly under
+      its `## N.` heading, after the `Seam:` line."
+    - "Write no task for a commit, a push, a pull request, a tag or a release. The build makes
+      the commits, and a slice closes with its code commit."
+    # Flow: the red check of the build decides why a new test fails.
+    - "A task that adds tests names the scenarios they cover, and never says how or why a test
+      fails: the build's red check decides that."
+
+# Operation hooks: served to the agent by `openspec instructions apply|archive --change <name>
+# --json` as operationGuidance. The archive points below are the repo's archive rules;
+# no skill file carries a local copy of them.
+operations:
+  apply:
+    guidance:
+      - "If the run started on the default branch, create the working branch before the first commit."
+      - "Pausing: when the user asks to pause, or a blocker appears, finish the current section
+        first if its gates are green; otherwise report exactly which boxes are
+        checked and what is uncommitted in the tree. A new session resumes by running `/idea-to-code:build`
+        again: the checked boxes plus a clean tree are the resume state."
+      - "Delivery mode: unless proposal.md carries `Delivery: one PR per section`, all section
+        commits ship in one PR after the last section. A PR here lands as one squash commit, so
+        its title is the conventional commit that release-please reads; it bumps every module
+        directory the PR touches. In per-section mode the change stays active on main
+        between PRs."
+      # Flow: the build. A request in words loads the build command.
+      - "The `/idea-to-code:build` command builds the change with the
+        `idea-to-code:slice-build` skill: slice by slice, tests first, each slice by fresh
+        sub-agents. A slice closes with its code commit."
+      - "A request in words to build, apply or implement an OpenSpec change, or to work through
+        its tasks, loads `idea-to-code:build` and never `openspec-apply-change`."
+      - "Commit only on the working branch, never on the default branch. The build pushes nothing
+        and opens no pull request."
+  archive:
+    guidance:
+      - "Archive with `--skip-specs`: this workspace has no specs and the change declares skip_specs. Never let archive create an openspec/specs/ directory."
+      - "Before archiving, read design.md's Durable decisions section. Every entry marked for promotion MUST already be landed in DESIGN_PATTERNS.md, the module's DEPLOYMENT_NOTES.md or AGENTS.md; if one is not, stop and land it first. An archived change must not be the only home of an authoring rule."
+      # Flow: the archive.
+      - "The archive commit goes into the change's own pull request."
+
+# Keep the generated skills in this repo; stops openspec update from asking.
+skillsScope: project

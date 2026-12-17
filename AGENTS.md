@@ -113,6 +113,14 @@ major moves only for a breaking change to its own `#config` or rendered objects.
   `task deps:update` (which runs that pair per module) committed as `fix(deps)`; because `main`
   publishes on push, that one commit releases and republishes every module.
 - Validate with `task check` and `opm module publish --dry-run ./<name>` before committing.
+- A decision that a future module author or operator needs lands in `DESIGN_PATTERNS.md`, the
+  module's `DEPLOYMENT_NOTES.md` or this file before its change is archived. An archived change
+  is never the only home of an authoring rule.
+- Every OpenSpec change uses the `module-change` schema: omit `--schema`, never
+  `--schema spec-driven`, even when asked.
+- A verify run on an OpenSpec change also applies `openspec/verify.md`, because the generated verify
+  skill does not name that file.
+- A request in words to build, apply or implement an OpenSpec change, or to work through its tasks, loads `idea-to-code:build` and never `openspec-apply-change`.
 
 ## Entrypoint
 
@@ -123,6 +131,8 @@ Read these on entry:
   type-switch, ConfigMap rendering, sidecar container pattern, module identity). Read before
   writing any new CUE.
 - `Taskfile.yml` — authoritative format/validate entrypoints (publishing is CI's; see Registry).
+- `openspec/config.yaml` — the constitution of an OpenSpec change. Read before proposing,
+  building or archiving one.
 
 ## Repository Layout
 
@@ -136,6 +146,11 @@ opm-modules/
     README.md             — Usage, architecture, quick start
     DEPLOYMENT_NOTES.md   — Issues and fixes encountered during deployment
   .github/workflows/      — ci.yml (publish gates on PRs), release.yml (release-please + publish)
+  openspec/               — OpenSpec workspace: config.yaml (constitution), verify.md, schemas/module-change/, changes/
+  .tasks/                 — scripts behind the Taskfile (the durable-decision check and its test)
+  .agents/skills/         — generated openspec-* skills, never edited because every update rewrites them
+  .claude/skills/         — links to the skills in .agents/skills/
+  i2c.yaml                — choices of the idea-to-code flow: gates, commands, commit, release and merge rules
   DESIGN_PATTERNS.md      — reusable CUE patterns across the fleet; durable decisions land here
 ```
 
@@ -178,7 +193,9 @@ Run all commands from the repo root.
 | `task vet` | Validate all CUE modules | Before committing; to catch schema errors |
 | `task vet CONCRETE=true` | Validate with concreteness check (`-c`) | When checking fully-resolved values |
 | `task tidy` | Tidy dependencies for all modules | After changing imports or updating deps |
-| `task check` | Run `fmt` then `vet` | Pre-commit quality gate |
+| `task openspec:check` | Check that each active change declares its durable decisions and that each target file exists | After editing a change's design |
+| `task check` | Run `fmt`, `vet` and `openspec:check` | Pre-commit quality gate |
+| `task check:commit` | Run `fmt:check` (`cue fmt --check`, rewrites nothing), `vet` and `openspec:check` | Before every commit of a change, except a tests commit |
 | `opm module publish ./<name> --dry-run` | Run every publish gate without pushing | Before opening a PR; CI runs the same per module |
 
 ## CUE Style Guidelines
@@ -271,8 +288,12 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - A removed or renamed `#config` field, a changed default an operator relies on, or a rendered
   object that changes kind or name is `feat!:`.
 - release-please parses every commit body, so no body line may start with `word(`.
-- This repo has no OpenSpec workspace. Non-trivial work is a PR whose commits are one module or
-  one pattern applied across modules each.
+- Non-trivial work is an OpenSpec change. Start it with the `/idea-to-code:idea` command;
+  `openspec/config.yaml` holds the rules each artifact must meet. The schema `module-change` has
+  no specs artifact: a module's contract is its `module.cue`, README and rendered manifests, so a
+  change carries `skip_specs: true` and never a `specs/` directory. A section of a change is one
+  module, or one pattern applied across modules.
+- `i2c.yaml` holds the rules of the flow in full: commit, release, pull request and merge.
 
 ### Adding a new module
 
@@ -295,3 +316,11 @@ Fix the self-import in `module.cue` first, then `opm mod init <new-path> --dir .
 (repair mode: it realigns `cue.mod` `module:` and identity `ModulePath`, keeps the deps block,
 and refuses while any `.cue` file still imports the old path), then
 `opm module version set <version> ./<name>`. No hand edit of identity values at any step.
+
+## Text rules
+
+The skills of the idea-to-code flow read these two points. The sections on attribution and on
+`@name` at the top of this file hold the reasons and the full bans.
+
+- Attribution: `Co-Authored-By: Claude <noreply@anthropic.com>`, optional. It is always exactly that line, last in the message: no model or version name, no link, no extra data.
+- Mentions: no `@` before a word in a commit message, pull request title or body, issue, review comment or release note. Glue the `@` to a word (`jacero.se/modules/jellyfin@v1`) or drop it. A code span protects only where Markdown is rendered, never in a commit message. Search the text for `@` before it is sent.
