@@ -16,7 +16,7 @@ package sabnzbd
 
 import (
 	id "jacero.se/modules/sabnzbd/identity"
-	m "opmodel.dev/core@v2"
+	m "opmodel.dev/core@v1"
 	res "opmodel.dev/catalogs/opm/resources/v1beta1"
 	tr "opmodel.dev/catalogs/opm/traits/v1beta1"
 )

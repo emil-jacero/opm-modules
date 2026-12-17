@@ -546,7 +546,7 @@ import (
 
 	// Dynamic component generation from a config map. Legal and supported:
 	// #ModuleInstance unifies #config BEFORE reading #components
-	// (core/src/module_instance.cue:79-94), so this comprehension materialises.
+	// (core/src/module_instance.cue:80-95), so this comprehension materialises.
 	// Read the other way round it would silently yield zero components.
 	for _k, _n in #config.nodes {
 		"node-\(_k)": {

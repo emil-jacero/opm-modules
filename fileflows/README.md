@@ -17,8 +17,8 @@ worker per `#config.nodes` entry, each typically owning a single GPU. See
 
 | | |
 |---|---|
-| `opmodel.dev/catalogs/opm@v2` | `v2.0.0-alpha.2` |
-| `opmodel.dev/core@v2` | `v2.0.0-alpha.4` |
+| `opmodel.dev/catalogs/opm@v4` | `v4.9.0` or later |
+| `opmodel.dev/core@v1` | `v1.2.0` or later |
 
 ## Hardware transcoding — one or more cards
 

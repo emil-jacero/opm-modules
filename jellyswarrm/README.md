@@ -10,7 +10,7 @@ to the origin server (`Redirect`).
 > every behavioral claim below was verified against `0.3.0` — see
 > `DEPLOYMENT_NOTES.md` before upgrading.
 
-> This is the OPM **v2-line** authoring of the module (`opmodel.dev/modules/jellyswarrm` at path major v2, core v2 + catalog v2). It renders the same workload as the v1-train module — the rendered `jellyswarrm.toml` is byte-identical.
+> This is the OPM **v2-line** authoring of the module (`jacero.se/modules/jellyswarrm` at path major v1, core v1 + catalog v4). It renders the same workload as the v1-train module — the rendered `jellyswarrm.toml` is byte-identical.
 
 ## Architecture
 

@@ -14,14 +14,14 @@
 // file is the only complete declarative interface. See DEPLOYMENT_NOTES.md.
 //
 // OPM v2 line: path major v1 (migrated 2026-09 from
-// opmodel.dev/modules/jellyswarrm@v3; this path starts its own line), core@v2
+// opmodel.dev/modules/jellyswarrm@v3; this path starts its own line), the core
 // identity reshape (complete modulePath with major, identity/ package, derived
 // fqn), and the version-segment catalog imports (resources/v1beta1 etc.).
 package jellyswarrm
 
 import (
 	id "jacero.se/modules/jellyswarrm/identity"
-	m "opmodel.dev/core@v2"
+	m "opmodel.dev/core@v1"
 	res "opmodel.dev/catalogs/opm/resources/v1beta1"
 )
 

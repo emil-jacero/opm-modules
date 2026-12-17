@@ -38,7 +38,7 @@ package nvidia_device_plugin
 
 import (
 	id "jacero.se/modules/nvidia_device_plugin/identity"
-	m "opmodel.dev/core@v2"
+	m "opmodel.dev/core@v1"
 	res "opmodel.dev/catalogs/opm/resources/v1beta1"
 )
 

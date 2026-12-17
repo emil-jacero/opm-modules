@@ -92,7 +92,7 @@ directory, published as `jacero.se/modules/<name>@v1` to `ghcr.io/emil-jacero`.
 The fleet was migrated in 2026-09 from `github.com/open-platform-model/modules`, whose
 `opmodel.dev/modules/*` namespace is business and enterprise only. Every module here started its
 own line at `1.0.0` on the new path; its history before that lives in the origin repo. A module is
-a CONSUMER of the published contracts (`opmodel.dev/core@v2`, `opmodel.dev/catalogs/opm@v4`); it
+a CONSUMER of the published contracts (`opmodel.dev/core@v1`, `opmodel.dev/catalogs/opm@v4`); it
 defines no core constructs and no catalog members. Pure CUE, no Go.
 
 **One branch, one train.** `main` is the only line; it publishes on push. There is no cross-train
@@ -112,6 +112,13 @@ major moves only for a breaking change to its own `#config` or rendered objects.
   `cue mod tidy` inside the module, never by hand. A fleet-wide bump is the workspace-root
   `task deps:update` (which runs that pair per module) committed as `fix(deps)`; because `main`
   publishes on push, that one commit releases and republishes every module.
+- A move of `opmodel.dev/core` across a major has an order. First change the import of core in
+  `module.cue` to the new major. Then run `cue mod get` with the new core version and a catalog
+  release that is built on it, and `cue mod tidy`, inside the module. A pin bump with the import
+  untouched takes the new catalog and leaves two core majors in the module file. Check that
+  exactly one entry of `opmodel.dev/core` remains. Render each module before and after the move,
+  each with an opm CLI on its own core major, and compare the two outputs. Name the tools that
+  the moved release needs in `README.md`.
 - Validate with `task check` and `opm module publish --dry-run ./<name>` before committing.
 - A decision that a future module author or operator needs lands in `DESIGN_PATTERNS.md`, the
   module's `DEPLOYMENT_NOTES.md` or this file before its change is archived. An archived change
