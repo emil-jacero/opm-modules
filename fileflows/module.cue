@@ -78,7 +78,7 @@ metadata: {
 //
 // Bounded to 58 runes rather than the usual 63: the generated component id is
 // "node-<key>", and #components is pattern-constrained to core's #NameType
-// (core/src/types.cue:10), which caps at 63. Spelled as one regex rather than
+// (core/src/types.cue:13), which caps at 63. Spelled as one regex rather than
 // strings.MaxRunes so #config stays importless and expressible as a single
 // OpenAPI `pattern`.
 #nodeKey: string & =~"^[a-z0-9]([a-z0-9-]{0,56}[a-z0-9])?$"
