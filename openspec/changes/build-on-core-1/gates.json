@@ -7,5 +7,14 @@
     "result": "approve",
     "comments": [],
     "datetime": "2026-12-17T10:49:53Z"
+  },
+  "result": {
+    "outcome": "reviewed",
+    "source": "criteria",
+    "criteria": ["fix-round", "open-finding"],
+    "reason": "Verify needed one fix round, text only: two comments in fileflows cited a line of the core source that moved between the two core releases. Leads stand in the reports. After verify the session added one sentence to the design that names those two fixes. The owner saw the result and approved it.",
+    "result": "approve",
+    "comments": [],
+    "datetime": "2026-12-17T11:56:53Z"
   }
 }
