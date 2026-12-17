@@ -16,7 +16,9 @@
   hold.
 - Files touched: `module.cue` and `cue.mod/module.cue` of the 12 modules; `README.md` of
   `fileflows`, `intel_gpu_exporter`, `jellyswarrm`, `radarr`, `sabnzbd` and `sonarr`; and
-  `AGENTS.md` and `README.md` of the repo.
+  `AGENTS.md` and `README.md` of the repo. The fix round after verify also touched
+  `fileflows/components.cue`: two comments in `fileflows` cite a line of the core source, and
+  the lines moved between the two core releases.
 - No pattern of `DESIGN_PATTERNS.md` is used or changed.
 
 ## Goals / Non-Goals
