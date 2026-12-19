@@ -5,7 +5,7 @@
   "jellyfin": "1.1.0",
   "jellystat": "1.1.0",
   "jellyswarrm": "1.1.0",
-  "nvidia_device_plugin": "1.1.0",
+  "nvidia_device_plugin": "1.2.0",
   "nvidia_gpu_exporter": "1.1.0",
   "radarr": "1.1.0",
   "sabnzbd": "1.1.0",

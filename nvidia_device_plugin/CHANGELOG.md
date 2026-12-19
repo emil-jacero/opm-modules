@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/emil-jacero/opm-modules/compare/modules/nvidia_device_plugin/v1.1.0...modules/nvidia_device_plugin/v1.2.0) (2026-12-19)
+
+
+### Features
+
+* **nvidia_device_plugin:** add optional gpu time-slicing ([#14](https://github.com/emil-jacero/opm-modules/issues/14)) ([0725eb1](https://github.com/emil-jacero/opm-modules/commit/0725eb1bc27b714499d16de52473033b864a684a))
+
 ## [1.1.0](https://github.com/emil-jacero/opm-modules/compare/modules/nvidia_device_plugin/v1.0.2...modules/nvidia_device_plugin/v1.1.0) (2026-12-17)
 
 
