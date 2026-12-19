@@ -98,7 +98,31 @@ own runtime class does not extend to consumers.
 | `resources` | *(unset)* | upstream ships none |
 | `nodeSelector` | `{}` | set `nvidia.com/gpu.present: "true"` with NFD/GFD |
 | `priorityClassName` | `system-node-critical` | so it is not evicted before its dependants |
+| `sharing.timeSlicing.replicas` | *(unset)* | ≥ 2: share each GPU between that many pods, see below |
+| `sharing.timeSlicing.renameByDefault` | `false` | advertise `nvidia.com/gpu.shared` instead |
+| `sharing.timeSlicing.failRequestsGreaterThanOne` | `false` | refuse a pod that asks for more than one shared GPU |
 
 The DaemonSet always tolerates `nvidia.com/gpu=:NoSchedule`, so it can land on
 dedicated GPU nodes — without that, a tainted node would never receive the
 plugin that makes its GPUs schedulable.
+
+## Time-slicing
+
+Set `sharing.timeSlicing.replicas` to share each GPU between several pods:
+
+```cue
+sharing: timeSlicing: {
+	replicas:                   4
+	failRequestsGreaterThanOne: true
+}
+```
+
+The plugin then advertises 4 `nvidia.com/gpu` per physical GPU. Each pod that
+asks for one gets turns on the whole GPU. The module renders the plugin's
+config file into an immutable ConfigMap and passes `--config-file`. A change to
+the settings changes the ConfigMap's name, which rolls the DaemonSet.
+
+⚠ **There is no memory isolation.** Every pod sees all of the GPU's memory. The
+pods must keep their own use under the total, for example with a framework
+memory cap. A pod that takes too much makes the others fail with out-of-memory
+errors. Pods that already run keep their GPU while the plugin restarts.
