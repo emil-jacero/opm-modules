@@ -71,12 +71,30 @@ metadata: {
 	// NVIDIA runtime the containerd default. Set to "" to omit the field.
 	runtimeClass: string | *"nvidia"
 
-	// How GPUs are advertised to the kubelet.
+	// How MIG-capable GPUs are advertised to the kubelet.
 	//   "none"   — one nvidia.com/gpu per physical GPU (default)
-	//   "time-slicing" / "mps" require an additional config file and are NOT
-	//   modelled here; use deviceListStrategy/config upstream instead.
-	// Maps to the plugin's default behaviour; exposed for documentation only.
+	//   "single" / "mixed" — MIG partitions, on GPUs that support MIG.
+	// Maps to --mig-strategy. Time-slicing is `sharing` below; MPS is not
+	// modelled.
 	migStrategy: *"none" | "single" | "mixed"
+
+	// Share each GPU between several pods by time-slicing. When set, the
+	// plugin advertises `replicas` nvidia.com/gpu per physical GPU, and each
+	// pod that asks for one gets a turn on the whole GPU. There is NO memory
+	// isolation: every pod sees all of the GPU's memory, so the workloads
+	// must keep within it themselves. Absent: one nvidia.com/gpu per GPU.
+	// Rendered into the plugin's config file (--config-file); a change rolls
+	// the DaemonSet.
+	sharing?: timeSlicing: {
+		// nvidia.com/gpu advertised per physical GPU.
+		replicas!: int & >=2
+		// Advertise the shared resource as nvidia.com/gpu.shared instead of
+		// nvidia.com/gpu, so a pod must ask for a shared GPU by name.
+		renameByDefault: bool | *false
+		// Refuse a pod that asks for more than one shared GPU: more replicas
+		// of one GPU give it no more of the GPU.
+		failRequestsGreaterThanOne: bool | *false
+	}
 
 	// How the plugin tells the runtime which devices to inject.
 	//   "envvar"      — NVIDIA_VISIBLE_DEVICES (default, works everywhere)
@@ -133,4 +151,9 @@ debugValues: {
 	}
 	nodeSelector: "nvidia.com/gpu.present": "true"
 	priorityClassName: "system-node-critical"
+	sharing: timeSlicing: {
+		replicas:                   4
+		renameByDefault:            false
+		failRequestsGreaterThanOne: true
+	}
 }

@@ -15,6 +15,8 @@
 package nvidia_device_plugin
 
 import (
+	"encoding/yaml"
+
 	bp "opmodel.dev/catalogs/opm/blueprints/v1beta1"
 	res "opmodel.dev/catalogs/opm/resources/v1beta1"
 	tr "opmodel.dev/catalogs/opm/traits/v1beta1"
@@ -59,6 +61,39 @@ import (
 			spec: daemonWorkload: container: resources: #config.resources
 		}
 
+		// Time-slicing: the plugin's config file, from a ConfigMap. Immutable,
+		// so its name carries a hash of the content and a change rolls the
+		// DaemonSet: the plugin reads the file only at startup. Hoisted like
+		// the guard above.
+		if #config.sharing != _|_ {
+			res.#ConfigMaps
+
+			spec: configMaps: config: {
+				immutable: true
+				data: "config.yaml": yaml.Marshal({
+					version: "v1"
+					sharing: timeSlicing: {
+						renameByDefault:            #config.sharing.timeSlicing.renameByDefault
+						failRequestsGreaterThanOne: #config.sharing.timeSlicing.failRequestsGreaterThanOne
+						resources: [{
+							name:     "nvidia.com/gpu"
+							replicas: #config.sharing.timeSlicing.replicas
+						}]
+					}
+				})
+			}
+			spec: volumes: config: {
+				name:      "config"
+				readOnly:  true
+				configMap: spec.configMaps.config
+			}
+			spec: daemonWorkload: container: volumeMounts: config: spec.volumes.config & {
+				mountPath: _configDir
+				readOnly:  true
+			}
+		}
+		_configDir: "/etc/nvidia-device-plugin"
+
 		spec: {
 			daemonWorkload: {
 				restartPolicy: "Always"
@@ -81,6 +116,7 @@ import (
 						"--device-list-strategy=\(#config.deviceListStrategy)",
 						"--fail-on-init-error=\(#config.failOnInitError)",
 						"--pass-device-specs=\(#config.passDeviceSpecs)",
+						if #config.sharing != _|_ {"--config-file=\(_configDir)/config.yaml"},
 					]
 
 					// resources is conditionally set from component level — see
