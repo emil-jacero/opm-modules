@@ -1,12 +1,15 @@
 # Jellystat Module
 
+> **Upgrade from 1.x:** version 2.0.0 (`jacero.se/modules/jellystat@v2`) needs catalog 5. Move the
+> disks before you take it. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
+
 Playback statistics and monitoring dashboard for Jellyfin (and Emby). Jellystat polls the media server for sessions, library contents and watch history, stores them in PostgreSQL, and serves a dashboard on top.
 
 - **Image:** `cyfershepard/jellystat`
 - **Version:** 1.1.11 (latest upstream release, 2026-06-23)
 - **Port:** 3000
 - **Upstream:** https://github.com/CyferShepard/Jellystat
-- **Module path:** `opmodel.dev/modules/jellystat@v3`
+- **Module path:** `jacero.se/modules/jellystat@v2`
 
 > **Jellystat is not self-contained.** Unlike `jellyfin`, `seerr` and the `*arr`
 > modules, it has no SQLite mode — PostgreSQL is mandatory. This module renders

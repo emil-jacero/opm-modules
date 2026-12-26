@@ -7,8 +7,8 @@
 package jellystat
 
 import (
-	bp "opmodel.dev/catalogs/opm/blueprints/v1beta1"
-	tr "opmodel.dev/catalogs/opm/traits/v1beta1"
+	bp "opmodel.dev/catalogs/opm/blueprints/v1beta2"
+	tr "opmodel.dev/catalogs/opm/traits/v1beta2"
 )
 
 // Jellystat's listener is hardcoded upstream; see #config.servicePort.

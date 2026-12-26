@@ -16,7 +16,7 @@ package jellystat
 import (
 	id "jacero.se/modules/jellystat/identity"
 	m "opmodel.dev/core@v1"
-	res "opmodel.dev/catalogs/opm/resources/v1beta1"
+	res "opmodel.dev/catalogs/opm/resources/v1beta2"
 )
 
 // Module definition
