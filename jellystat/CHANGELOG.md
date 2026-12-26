@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/emil-jacero/opm-modules/compare/modules/jellystat/v1.1.0...modules/jellystat/v1.1.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **jellystat:** use an update strategy that a statefulset accepts ([#17](https://github.com/emil-jacero/opm-modules/issues/17)) ([522d9a8](https://github.com/emil-jacero/opm-modules/commit/522d9a800b5f9a3883fdbbb82f9e6aed00f78864))
+
 ## [1.1.0](https://github.com/emil-jacero/opm-modules/compare/modules/jellystat/v1.0.2...modules/jellystat/v1.1.0) (2026-12-17)
 
 

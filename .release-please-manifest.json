@@ -3,7 +3,7 @@
   "intel_gpu_device_plugin": "1.1.0",
   "intel_gpu_exporter": "1.1.0",
   "jellyfin": "1.1.0",
-  "jellystat": "1.1.0",
+  "jellystat": "1.1.1",
   "jellyswarrm": "1.1.0",
   "nvidia_device_plugin": "1.2.0",
   "nvidia_gpu_exporter": "1.1.0",
