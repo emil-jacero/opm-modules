@@ -4,8 +4,8 @@
 package sonarr
 
 import (
-	bp "opmodel.dev/catalogs/opm/blueprints/v1beta1"
-	tr "opmodel.dev/catalogs/opm/traits/v1beta1"
+	bp "opmodel.dev/catalogs/opm/blueprints/v1beta2"
+	tr "opmodel.dev/catalogs/opm/traits/v1beta2"
 )
 
 // #components contains component definitions.
