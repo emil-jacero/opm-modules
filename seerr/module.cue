@@ -8,16 +8,16 @@
 // settings in a SQLite database on the config PVC; service integrations are
 // configured via the web UI after deploy.
 //
-// OPM v2 line: path major v1 (migrated 2026-09 from
+// OPM v2 line: path major v2. The line started at v1 (migrated 2026-09 from
 // opmodel.dev/modules/seerr@v2; this path starts its own line), the core
 // identity reshape (complete modulePath with major, identity/ package, derived
-// fqn), and the version-segment catalog imports (resources/v1beta1 etc.).
+// fqn), and the version-segment catalog imports (resources/v1beta2 etc.).
 package seerr
 
 import (
 	id "jacero.se/modules/seerr/identity"
 	m "opmodel.dev/core@v1"
-	res "opmodel.dev/catalogs/opm/resources/v1beta1"
+	res "opmodel.dev/catalogs/opm/resources/v1beta2"
 )
 
 // Module definition
