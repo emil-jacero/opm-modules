@@ -197,9 +197,12 @@ metadata: {
 	//
 	// Pinned to a dated tag rather than `modded-stable` so an upgrade is a
 	// deliberate edit. `modded` and `modded-stable` are moving targets.
+	//
+	// FileFlows refuses to start when its version is some months old ("is out
+	// of date, please upgrade to continue"). Move the tag before that happens.
 	image: res.#Image & {
 		repository: string | *"revenz/fileflows"
-		tag:        string | *"modded-26.07"
+		tag:        string | *"modded-26.10"
 		digest:     string | *""
 	}
 
@@ -496,7 +499,7 @@ metadata: {
 debugValues: {
 	image: {
 		repository: "revenz/fileflows"
-		tag:        "modded-26.07"
+		tag:        "modded-26.10"
 		digest:     ""
 	}
 	port:        5000

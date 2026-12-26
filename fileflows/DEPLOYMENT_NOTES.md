@@ -8,6 +8,18 @@ move.
 
 Follow [Move to catalog 5](https://open-platform-model.github.io/opmodel.dev/v1.5/docs/authoring/move-to-catalog-5/).
 
+### Set a newer image first
+
+FileFlows checks its own age. An old version does not start any more and logs "is out of date,
+please upgrade to continue". On 2026-12-26 this was true for 26.07, the default of version 1.1.0 of
+this module. A server that runs keeps running, but it does not come back after a restart, and the
+move restarts it.
+
+So set `image.tag` to a newer `modded-` tag while you are still on version 1.1.0, apply, and look at
+the application before you move its disks. Make a backup first: a newer FileFlows changes its
+database, and an older one cannot be trusted with it afterwards. Version 2.0.0 has the default
+`modded-26.10`. The nodes use the same image as the server.
+
 ### Before the upgrade
 
 1. Use the `opm` CLI 1.5.0 or newer, and the controller 1.5.0 or newer where you use it.
