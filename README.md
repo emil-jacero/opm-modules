@@ -35,7 +35,7 @@ move the disk.
 
 ```text
 <module-name>/
-  cue.mod/module.cue      CUE module manifest — jacero.se/modules/<name>@vN
+  cue.mod/module.cue      CUE module manifest, jacero.se/modules/<name>@vN
   identity/identity.cue   committed identity package (ModulePath + Version)
   module.cue              module metadata + #config schema
   components.cue          component definitions (catalog blueprints/traits/resources)

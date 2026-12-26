@@ -148,7 +148,7 @@ Read these on entry:
 ```text
 opm-modules/
   <module-name>/          — OPM module definition
-    cue.mod/module.cue    — CUE module manifest (jacero.se/modules/<name>@vN)
+    cue.mod/module.cue    : CUE module manifest (jacero.se/modules/<name>@vN)
     identity/identity.cue — committed identity package (ModulePath + Version)
     module.cue            — Module metadata and #config schema
     components.cue        — Workload/resource component definitions
