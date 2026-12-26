@@ -1,5 +1,8 @@
 # Jellyswarrm Module
 
+> **Upgrade from 1.x:** version 2.0.0 (`jacero.se/modules/jellyswarrm@v2`) needs catalog 5. Move the
+> disks before you take it. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
+
 OPM module for [Jellyswarrm](https://github.com/LLukas22/Jellyswarrm) — a Rust reverse
 proxy that merges multiple Jellyfin servers into **one virtual Jellyfin endpoint**.
 Clients connect to it as a normal Jellyfin server; it federates users across the
@@ -10,7 +13,7 @@ to the origin server (`Redirect`).
 > every behavioral claim below was verified against `0.3.0` — see
 > `DEPLOYMENT_NOTES.md` before upgrading.
 
-> This is the OPM **v2-line** authoring of the module (`jacero.se/modules/jellyswarrm` at path major v1, core v1 + catalog v4). It renders the same workload as the v1-train module — the rendered `jellyswarrm.toml` is byte-identical.
+> This is the OPM **v2-line** authoring of the module (`jacero.se/modules/jellyswarrm` at path major v2, core v1 + catalog v5). It renders the same workload as the v1-train module — the rendered `jellyswarrm.toml` is byte-identical.
 
 ## Architecture
 
