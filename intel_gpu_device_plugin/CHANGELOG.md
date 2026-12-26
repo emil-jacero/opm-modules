@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/emil-jacero/opm-modules/compare/modules/intel_gpu_device_plugin/v1.1.0...modules/intel_gpu_device_plugin/v1.2.0) (2026-12-26)
+
+
+### Features
+
+* move the modules without a disk to catalog 5 ([#19](https://github.com/emil-jacero/opm-modules/issues/19)) ([85aadd0](https://github.com/emil-jacero/opm-modules/commit/85aadd04bfd639251eb5bbc03d0b019b4aa4378c))
+
 ## [1.1.0](https://github.com/emil-jacero/opm-modules/compare/modules/intel_gpu_device_plugin/v1.0.2...modules/intel_gpu_device_plugin/v1.1.0) (2026-12-17)
 
 

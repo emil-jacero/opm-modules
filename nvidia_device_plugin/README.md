@@ -1,5 +1,8 @@
 # nvidia-device-plugin
 
+> **From version 1.3.0:** the Platform must have catalog 5 and the controller 1.5.0. Without them
+> the new version is refused and the app keeps running.
+
 Exposes NVIDIA GPUs to Kubernetes as schedulable `nvidia.com/gpu` resources.
 
 | | |
@@ -7,7 +10,7 @@ Exposes NVIDIA GPUs to Kubernetes as schedulable `nvidia.com/gpu` resources.
 | Upstream | [NVIDIA/k8s-device-plugin](https://github.com/NVIDIA/k8s-device-plugin) |
 | Pinned release | `v0.19.3` |
 | Registry path | `opmodel.dev/modules/nvidia_device_plugin@v2` |
-| Catalog | `opmodel.dev/catalogs/opm@v2` ≥ `v2.0.0-alpha.2` |
+| Catalog | `opmodel.dev/catalogs/opm@v5` ≥ `v5.0.0` |
 
 ## Architecture
 

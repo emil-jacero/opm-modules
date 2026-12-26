@@ -15,7 +15,7 @@
 // opmodel.dev/modules/intel_gpu_device_plugin@v2; this path starts its own
 // line), the core identity reshape (complete modulePath with major, identity/
 // package, derived fqn), and the version-segment catalog imports
-// (resources/v1beta1 etc.).
+// (resources/v1beta2 etc.).
 //
 // The plugin needs NO Kubernetes API access — it speaks the device-plugin gRPC
 // protocol to the kubelet over a socket — so this module emits no
@@ -32,7 +32,7 @@ package intel_gpu_device_plugin
 import (
 	id "jacero.se/modules/intel_gpu_device_plugin/identity"
 	m "opmodel.dev/core@v1"
-	res "opmodel.dev/catalogs/opm/resources/v1beta1"
+	res "opmodel.dev/catalogs/opm/resources/v1beta2"
 )
 
 // Module definition
