@@ -317,9 +317,11 @@ _healthPath: [
 				statefulWorkload: {
 					scaling: count: 1
 					restartPolicy: "Always"
-					// Recreate, not RollingUpdate: two postgres pods must never
-					// hold the same PGDATA at once.
-					updateStrategy: type: "Recreate"
+					// Two postgres pods must never hold the same PGDATA at once. A
+					// StatefulSet with one replica stops the old pod before it
+					// starts the new one on RollingUpdate. It has no Recreate
+					// strategy: Kubernetes refuses that value.
+					updateStrategy: type: "RollingUpdate"
 
 					container: {
 						name:  "postgres"
