@@ -1,8 +1,11 @@
 # FileFlows — Media Processing Server
 
+> **Upgrade from 1.x:** version 2.0.0 (`jacero.se/modules/fileflows@v2`) needs catalog 5. Move the
+> disks before you take it. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
+
 **Complexity:** Intermediate
 **Workload Types:** `stateful` (StatefulSet) + `stateless` (Deployment, one per processing node)
-**Module path:** `opmodel.dev/modules/fileflows@v3`
+**Module path:** `jacero.se/modules/fileflows@v2`
 
 FileFlows is a .NET file-processing automation server. Libraries are scanned, matched
 files are pushed through user-authored *flows*, and the heavy step is almost always an
@@ -17,7 +20,7 @@ worker per `#config.nodes` entry, each typically owning a single GPU. See
 
 | | |
 |---|---|
-| `opmodel.dev/catalogs/opm@v4` | `v4.9.0` or later |
+| `opmodel.dev/catalogs/opm@v5` | `v5.0.0` or later |
 | `opmodel.dev/core@v1` | `v1.2.0` or later |
 
 ## Hardware transcoding — one or more cards
