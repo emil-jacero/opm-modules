@@ -1,5 +1,8 @@
 # nvidia-gpu-exporter
 
+> **From version 1.2.0:** the Platform must have catalog 5 and the controller 1.5.0. Without them
+> the new version is refused and the app keeps running.
+
 NVIDIA GPU metrics as a DaemonSet. Wraps
 [utkuozdemir/nvidia_gpu_exporter](https://github.com/utkuozdemir/nvidia_gpu_exporter) (MIT),
 pinned to **1.13.1**, reading the driver through **NVML** by default.

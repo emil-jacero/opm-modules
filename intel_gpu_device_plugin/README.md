@@ -1,5 +1,8 @@
 # intel-gpu-device-plugin
 
+> **From version 1.2.0:** the Platform must have catalog 5 and the controller 1.5.0. Without them
+> the new version is refused and the app keeps running.
+
 Exposes Intel GPUs to Kubernetes as schedulable `gpu.intel.com/i915` (or
 `gpu.intel.com/xe`) resources.
 
@@ -8,7 +11,7 @@ Exposes Intel GPUs to Kubernetes as schedulable `gpu.intel.com/i915` (or
 | Upstream | [intel/intel-device-plugins-for-kubernetes](https://github.com/intel/intel-device-plugins-for-kubernetes) |
 | Pinned release | `0.36.0` |
 | Registry path | `opmodel.dev/modules/intel_gpu_device_plugin@v2` |
-| Catalog | `opmodel.dev/catalogs/opm@v2` ≥ `v2.0.0-alpha.2` |
+| Catalog | `opmodel.dev/catalogs/opm@v5` ≥ `v5.0.0` |
 
 ## Architecture
 

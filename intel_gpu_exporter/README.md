@@ -1,5 +1,8 @@
 # Intel GPU Exporter
 
+> **From version 1.2.0:** the Platform must have catalog 5 and the controller 1.5.0. Without them
+> the new version is refused and the app keeps running.
+
 **Complexity:** Simple
 **Workload Types:** `daemon` (DaemonSet)
 
