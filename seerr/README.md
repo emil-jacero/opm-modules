@@ -1,11 +1,14 @@
 # Seerr Module
 
+> **Upgrade from 1.x:** version 2.0.0 (`jacero.se/modules/seerr@v2`) needs catalog 5. Move the
+> disks before you take it. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
+
 Media request management for Jellyfin, Plex, and Emby. Allows users to request movies and TV shows which are automatically sent to Radarr/Sonarr for download.
 
 - **Image:** `ghcr.io/seerr-team/seerr`
 - **Port:** 5055
 - **Upstream:** https://github.com/seerr-team/seerr
-- **Module path:** `opmodel.dev/modules/seerr@v2`
+- **Module path:** `jacero.se/modules/seerr@v2`
 
 > **v1 — rebased onto the OPM core catalog** (`opmodel.dev/catalogs/opm@v0`). The
 > previous K8up backup, external PostgreSQL, and API-key-secret options were

@@ -23,8 +23,8 @@ package fileflows
 import (
 	id "jacero.se/modules/fileflows/identity"
 	m "opmodel.dev/core@v1"
-	res "opmodel.dev/catalogs/opm/resources/v1beta1"
-	tr "opmodel.dev/catalogs/opm/traits/v1beta1"
+	res "opmodel.dev/catalogs/opm/resources/v1beta2"
+	tr "opmodel.dev/catalogs/opm/traits/v1beta2"
 )
 
 // Module definition
@@ -197,9 +197,12 @@ metadata: {
 	//
 	// Pinned to a dated tag rather than `modded-stable` so an upgrade is a
 	// deliberate edit. `modded` and `modded-stable` are moving targets.
+	//
+	// FileFlows refuses to start when its version is some months old ("is out
+	// of date, please upgrade to continue"). Move the tag before that happens.
 	image: res.#Image & {
 		repository: string | *"revenz/fileflows"
-		tag:        string | *"modded-26.07"
+		tag:        string | *"modded-26.10"
 		digest:     string | *""
 	}
 
@@ -496,7 +499,7 @@ metadata: {
 debugValues: {
 	image: {
 		repository: "revenz/fileflows"
-		tag:        "modded-26.07"
+		tag:        "modded-26.10"
 		digest:     ""
 	}
 	port:        5000

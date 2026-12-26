@@ -8,10 +8,10 @@ package identity
 // — byte-identical to cue.mod's `module:` field. Migrated 2026-09 from
 // opmodel.dev/modules/jellyfin@v3 (open-platform-model/modules, v3.0.3); this
 // path starts its own line at v1.
-ModulePath: "jacero.se/modules/jellyfin@v1"
+ModulePath: "jacero.se/modules/jellyfin@v2"
 
 // Version is the module's bare SemVer; its major must agree with ModulePath's.
 // A concrete literal, never a defaulted disjunction: the kernel's loader gate
 // requires a value, and core's #IdentityPackage (which publish unifies this
 // package against) supplies the SemVer constraint.
-Version: "1.1.0"
+Version: "2.0.0"

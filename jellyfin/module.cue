@@ -8,17 +8,17 @@
 // resource. Config storage, media mounts, the web Service, optional hardware
 // transcoding, optional Gateway HTTPRoute, and optional Serilog logging remain.
 //
-// OPM v2 line: path major v1 (migrated 2026-09 from
+// OPM v2 line: path major v2. The line started at v1 (migrated 2026-09 from
 // opmodel.dev/modules/jellyfin@v3; this path starts its own line), the core
 // identity reshape (complete modulePath with major, identity/ package, derived
-// fqn), and the version-segment catalog imports (resources/v1beta1 etc.).
+// fqn), and the version-segment catalog imports (resources/v1beta2 etc.).
 package jellyfin
 
 import (
 	id "jacero.se/modules/jellyfin/identity"
 	m "opmodel.dev/core@v1"
-	res "opmodel.dev/catalogs/opm/resources/v1beta1"
-	tr "opmodel.dev/catalogs/opm/traits/v1beta1"
+	res "opmodel.dev/catalogs/opm/resources/v1beta2"
+	tr "opmodel.dev/catalogs/opm/traits/v1beta2"
 )
 
 // Module definition
