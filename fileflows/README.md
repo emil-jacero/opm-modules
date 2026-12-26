@@ -110,7 +110,7 @@ The failure is late and misleading: the server starts, the web UI loads, librari
 happily, and only the first flow reaching an FFmpeg node fails. Upstream frames
 `modded-*` as a workaround for hosts with no internet; here it is the only correct tag.
 
-The default is `modded-26.07` — a dated pin, so an upgrade is a deliberate edit rather
+The default is `modded-26.10` — a dated pin, so an upgrade is a deliberate edit rather
 than whatever `modded-stable` moved to overnight.
 
 ### 2. NVIDIA needs a RuntimeClass *and* a driver capability
@@ -207,7 +207,7 @@ spec:
 | Field | Default | Notes |
 |---|---|---|
 | `image.repository` | `revenz/fileflows` | |
-| `image.tag` | `modded-26.07` | `modded-*` is mandatory — see above |
+| `image.tag` | `modded-26.10` | `modded-*` is mandatory — see above |
 | `port` | `5000` | Service port. Container always listens on 5000 |
 | `puid` / `pgid` | `1000` | Process identity |
 | `timezone` | `Europe/Stockholm` | |
