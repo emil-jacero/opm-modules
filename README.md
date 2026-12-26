@@ -1,7 +1,7 @@
 # opm-modules
 
 Personal [OPM](https://opmodel.dev) module fleet: media and GPU-transcoding applications as CUE
-modules, published as `jacero.se/modules/<name>@v1` to `ghcr.io/emil-jacero`.
+modules, published as `jacero.se/modules/<name>` at each module's path major to `ghcr.io/emil-jacero`.
 
 Migrated in 2026-09 from [open-platform-model/modules](https://github.com/open-platform-model/modules),
 whose `opmodel.dev/modules/*` namespace carries business and enterprise modules only. Every module
@@ -14,7 +14,7 @@ Map the domain before anything resolves; an unmapped domain falls through to `re
 ```sh
 export CUE_REGISTRY='jacero.se=ghcr.io/emil-jacero,opmodel.dev=ghcr.io/open-platform-model,registry.cue.works'
 export OPM_REGISTRY="$CUE_REGISTRY"
-cue mod get jacero.se/modules/jellyfin@v1
+cue mod get jacero.se/modules/jellyfin@v2
 ```
 
 The same mapping goes into an opm-operator `--registry` flag or `~/.opm/config.cue`.
@@ -26,11 +26,16 @@ Platform on `opmodel.dev/catalogs/opm` 4.9.0 or later. An instance package that 
 the catalog 4.9.0 or later and imports core at major 1. An older opm CLI stops on such a
 release with `import failed`.
 
+Each module builds on one major of `opmodel.dev/catalogs/opm`, `@v4` or `@v5`. A release on
+catalog 5 needs a Platform that serves catalog 5 (where you have a Platform) and the controller
+and the opm CLI 1.5.0 or later. The `DEPLOYMENT_NOTES.md` of a module with a disk says how to
+move the disk.
+
 ## Module anatomy
 
 ```text
 <module-name>/
-  cue.mod/module.cue      CUE module manifest — jacero.se/modules/<name>@v1
+  cue.mod/module.cue      CUE module manifest — jacero.se/modules/<name>@vN
   identity/identity.cue   committed identity package (ModulePath + Version)
   module.cue              module metadata + #config schema
   components.cue          component definitions (catalog blueprints/traits/resources)

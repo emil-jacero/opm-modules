@@ -87,13 +87,13 @@ can reword them.
 
 This repo is a personal OPM module fleet: media and GPU-transcoding applications (the Jellyfin
 and arr stacks, FileFlows, and the GPU device plugins and exporters they need), one CUE module per
-directory, published as `jacero.se/modules/<name>@v1` to `ghcr.io/emil-jacero`.
+directory, published as `jacero.se/modules/<name>` at its path major to `ghcr.io/emil-jacero`.
 
 The fleet was migrated in 2026-09 from `github.com/open-platform-model/modules`, whose
 `opmodel.dev/modules/*` namespace is business and enterprise only. Every module here started its
-own line at `1.0.0` on the new path; its history before that lives in the origin repo. A module is
-a CONSUMER of the published contracts (`opmodel.dev/core@v1`, `opmodel.dev/catalogs/opm@v4`); it
-defines no core constructs and no catalog members. Pure CUE, no Go.
+own line at `1.0.0` on the new path; its history before that lives in the origin repo. A module
+is a CONSUMER of the published contracts (`opmodel.dev/core@v1`, `opmodel.dev/catalogs/opm`,
+`@v4` or `@v5`); it defines no core constructs and no catalog members. Pure CUE, no Go.
 
 **One branch, one train.** `main` is the only line; it publishes on push. There is no cross-train
 major separation rule here because nothing else publishes `jacero.se/modules/*`. A module's path
@@ -119,6 +119,8 @@ major moves only for a breaking change to its own `#config` or rendered objects.
   exactly one entry of `opmodel.dev/core` remains. Render each module before and after the move,
   each with an opm CLI on its own core major, and compare the two outputs. Name the tools that
   the moved release needs in `README.md`.
+- A module imports one major of `opmodel.dev/catalogs/opm`. It moves to another major alone, by
+  the steps of `DESIGN_PATTERNS.md` section 14, never by a pin bump.
 - Validate with `task check` and `opm module publish --dry-run ./<name>` before committing.
 - A decision that a future module author or operator needs lands in `DESIGN_PATTERNS.md`, the
   module's `DEPLOYMENT_NOTES.md` or this file before its change is archived. An archived change
@@ -146,7 +148,7 @@ Read these on entry:
 ```text
 opm-modules/
   <module-name>/          — OPM module definition
-    cue.mod/module.cue    — CUE module manifest (jacero.se/modules/<name>@v1)
+    cue.mod/module.cue    — CUE module manifest (jacero.se/modules/<name>@vN)
     identity/identity.cue — committed identity package (ModulePath + Version)
     module.cue            — Module metadata and #config schema
     components.cue        — Workload/resource component definitions
@@ -323,6 +325,9 @@ Fix the self-import in `module.cue` first, then `opm mod init <new-path> --dir .
 (repair mode: it realigns `cue.mod` `module:` and identity `ModulePath`, keeps the deps block,
 and refuses while any `.cue` file still imports the old path), then
 `opm module version set <version> ./<name>`. No hand edit of identity values at any step.
+
+This way does not move a path major: `opm mod init` refuses while the module imports itself. For
+a new major, see `DESIGN_PATTERNS.md` section 14.
 
 ## Text rules
 

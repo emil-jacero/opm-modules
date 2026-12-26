@@ -21,6 +21,7 @@ Patterns are extracted from `modules/jellyfin/` and `modules/wolf/`. Every code 
 11. [debugValues Block](#11-debugvalues-block)
 12. [Component Trait Composition](#12-component-trait-composition)
 13. [Module Identity](#13-module-identity)
+14. [Moving a Module to Another Catalog Major](#14-moving-a-module-to-another-catalog-major)
 
 ---
 
@@ -683,6 +684,45 @@ metadata: {
 **No local `#VersionType`.** The SemVer constraint is `core.#IdentityPackage`'s `Version!: #VersionType`, applied at publish, and `core.#Module` types `metadata.version` at load; a malformed literal is refused by both. A duplicate regex in `identity.cue` that nothing references is surface without a consumer.
 
 **`identity/identity.cue` is written only by `opm module version set`** (the release workflow runs it over every module on the release PR; it is idempotent and rewrites the literal in place). Never hand-edit the version and never put a literal version in `module.cue`. The one-off move from the defaulted form to the literal (change `fleet-identity-version-literal`, 2026-08-28) was a shape edit, not a version edit.
+
+---
+
+## 14. Moving a Module to Another Catalog Major
+
+A module imports one major of `opmodel.dev/catalogs/opm`. It moves alone. The commands, for the
+move from catalog 4 to 5, run in the module folder:
+
+```bash
+sed -i -E 's#(opmodel\.dev/catalogs/opm/(resources|blueprints|traits))/v1(beta|alpha)1"#\1/v1\32"#' *.cue
+cue mod get opmodel.dev/catalogs/opm@v5.0.0
+cue mod edit --drop-require=opmodel.dev/catalogs/opm@v4
+cue mod tidy
+# Only for a new path major (N is the next major):
+cue mod rename jacero.se/modules/<name>@vN
+opm mod init jacero.se/modules/<name>@vN --dir . --yes
+opm module version set N.0.0 .
+cue mod tidy
+```
+
+`cue mod rename` comes first: `opm mod init` refuses a move while the module imports itself.
+
+Check that the module is done, then render the published version and the new one with the same
+name and values (`opm module build`) and compare them:
+
+```bash
+grep -rnE 'opmodel\.dev/catalogs/opm(@v4|/(resources|traits|blueprints)/v1(beta|alpha)1)' --include='*.cue' .
+opm module vet .
+```
+
+The release class:
+
+- With a `ReadWriteOnce` `persistentClaim` on a stateful workload, the claim object goes away and
+  the operator must move the disk. The move is `feat!` and takes the next path major. Write the
+  version in the same change as the path. The module publishes when that pull request merges.
+  Add to `DEPLOYMENT_NOTES.md` the claim names before and after, the new path, and a link to
+  [Move to catalog 5](https://open-platform-model.github.io/opmodel.dev/v1.5/docs/authoring/move-to-catalog-5/).
+- Without such a claim the objects stay the same, but the Platform needs catalog 5. The move is
+  `feat` with no new path major, and the `README.md` of the module says what the version needs.
 
 ---
 
