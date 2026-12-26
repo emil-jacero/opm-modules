@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/emil-jacero/opm-modules/compare/modules/jellyswarrm/v1.1.0...modules/jellyswarrm/v2.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* the eight modules are at path major v2, the Platform must have catalog 5, and each `pvc` disk must be moved. Read `DEPLOYMENT_NOTES.md` of the module first.
+
+### Features
+
+* move the modules with a disk to catalog 5 ([#21](https://github.com/emil-jacero/opm-modules/issues/21)) ([3f401ca](https://github.com/emil-jacero/opm-modules/commit/3f401ca5c7271c0e37761c0b94ba0cfc67e7db79))
+
 ## [1.1.0](https://github.com/emil-jacero/opm-modules/compare/modules/jellyswarrm/v1.0.2...modules/jellyswarrm/v1.1.0) (2026-12-17)
 
 
