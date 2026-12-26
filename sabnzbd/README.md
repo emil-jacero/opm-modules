@@ -1,9 +1,12 @@
 # SABnzbd — Usenet Download Client
 
+> **Upgrade from 1.x:** version 2.0.0 (`jacero.se/modules/sabnzbd@v2`) needs catalog 5. Move the
+> disks before you take it. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
+
 Single stateful component: a config PVC, an optional downloads mount, a web Service, health
 checks and an optional Gateway API HTTPRoute.
 
-`jacero.se/modules/sabnzbd@v1` · builds on `opmodel.dev/catalogs/opm@v4` from 4.9.0 + `opmodel.dev/core@v1` from 1.2.0.
+`jacero.se/modules/sabnzbd@v2` · builds on `opmodel.dev/catalogs/opm@v5` from 5.0.0 + `opmodel.dev/core@v1` from 1.2.0.
 
 Shares the identity model of the `radarr` / `sonarr` modules — `USER nobody:nogroup`, no
 PUID/PGID, no s6-overlay, so identity is `runAsUser`/`runAsGroup`/`fsGroup` and no root init
