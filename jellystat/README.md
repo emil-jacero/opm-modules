@@ -1,7 +1,7 @@
 # Jellystat Module
 
 > **Upgrade from 1.x:** version 2.0.0 (`jacero.se/modules/jellystat@v2`) needs catalog 5. Move the
-> disks before you take it. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
+> disks before you take it, or keep them with `existingClaim`. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
 
 Playback statistics and monitoring dashboard for Jellyfin (and Emby). Jellystat polls the media server for sessions, library contents and watch history, stores them in PostgreSQL, and serves a dashboard on top.
 
@@ -108,9 +108,17 @@ spec:
 
 ### Secrets
 
-`jwtSecret` and `database.password` are required plain strings for the interim: the value
-lands in the rendered manifest in clear (no pre-existing cluster Secret can be referenced
-until `core` ships the new `#Secret`, enhancement 0013).
+Name a Secret that exists already. The app reads its keys as its environment, so the keys must
+be `JWT_SECRET` and `POSTGRES_PASSWORD`. Both settings can name the same Secret:
+
+```yaml
+jwtSecretRef: {name: jellystat-secrets}
+database:
+  passwordSecretRef: {name: jellystat-secrets}
+```
+
+`jwtSecret` and `database.password` take a plain string instead. That value lands in the rendered
+manifest in clear.
 
 Generate a JWT key with `openssl rand -hex 32`.
 

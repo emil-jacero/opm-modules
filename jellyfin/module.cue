@@ -41,8 +41,14 @@ metadata: {
 	type:          "pvc" | "emptyDir" | "nfs"
 	size?:         string // required when type == "pvc"
 	storageClass?: string // optional, only used when type == "pvc"
-	server?:       string // required when type == "nfs"
-	path?:         string // required when type == "nfs"
+
+	// Only used when type == "pvc". Mounts this claim, which exists already, instead of a claim of
+	// its own: `size` and `storageClass` then have no effect, and OPM neither creates nor deletes
+	// the claim. For an instance that keeps the disk it had before version 2.
+	existingClaim?: string
+
+	server?: string // required when type == "nfs"
+	path?:   string // required when type == "nfs"
 
 	// Mount this volume read-only. Applied to BOTH the volume source and the
 	// container's volumeMount — setting only the mount still leaves the volume

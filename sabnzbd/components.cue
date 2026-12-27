@@ -227,7 +227,10 @@ import (
 						(name): {
 							"name":   name
 							readOnly: v.readOnly
-							if v.type == "pvc" {
+							if v.type == "pvc" if v.existingClaim != _|_ {
+								persistentClaimRef: name: v.existingClaim
+							}
+							if v.type == "pvc" if v.existingClaim == _|_ {
 								persistentClaim: {
 									size:       v.size
 									accessMode: "ReadWriteOnce"

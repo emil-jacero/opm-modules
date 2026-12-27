@@ -1,7 +1,7 @@
 # FileFlows — Media Processing Server
 
 > **Upgrade from 1.x:** version 2.0.0 (`jacero.se/modules/fileflows@v2`) needs catalog 5. Move the
-> disks before you take it. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
+> disks before you take it, or keep them with `existingClaim`. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
 
 **Complexity:** Intermediate
 **Workload Types:** `stateful` (StatefulSet) + `stateless` (Deployment, one per processing node)
@@ -333,6 +333,9 @@ Each node sends it as an `x-token` header to register. It is **optional** on an 
 with no nodes and mandatory as soon as one appears — enforced by an unconditional reference
 in the node container, so a missing token fails the build naming the field rather than
 producing a Running pod the server never sees.
+
+Better: `accessTokenSecretRef: {name: <secret>}` reads the token from a Secret that exists
+already, under the key `AccessToken`. The plain `accessToken` stands in the pod spec in clear.
 
 ⚠ **The module cannot set the server side.** `FileFlows.Server.dll` reads no environment
 variable for this (only `FF_EULA_ACCEPTED`), so the value lives in the server's database and

@@ -38,8 +38,14 @@ metadata: {
 	type:          "pvc" | "emptyDir" | "nfs"
 	size?:         string // required when type == "pvc"
 	storageClass?: string // optional, only used when type == "pvc"
-	server?:       string // required when type == "nfs"
-	path?:         string // required when type == "nfs"
+
+	// Only used when type == "pvc". Mounts this claim, which exists already, instead of a claim of
+	// its own: `size` and `storageClass` then have no effect, and OPM neither creates nor deletes
+	// the claim. For an instance that keeps the disk it had before version 2.
+	existingClaim?: string
+
+	server?: string // required when type == "nfs"
+	path?:   string // required when type == "nfs"
 }
 
 // Schema only - constraints for users.
@@ -71,7 +77,11 @@ metadata: {
 	// Key used to sign Jellystat's authentication JWTs. Required.
 	// Generate with: openssl rand -hex 32
 	// 0013: becomes c.#Secret when core ships it; plain string until then.
-	jwtSecret: string
+	jwtSecret?: string
+
+	// Read the key from a Secret that exists already, in place of `jwtSecret`, so that it does not
+	// stand in the pod spec. The key of the Secret must be `JWT_SECRET`.
+	jwtSecretRef?: name!: string
 
 	// PostgreSQL connection. Jellystat cannot run without one.
 	database: {
@@ -96,7 +106,11 @@ metadata: {
 		user: string | *"jellystat"
 
 		// 0013: becomes c.#Secret when core ships it; plain string until then.
-		password: string
+		password?: string
+
+		// Read the password from a Secret that exists already, in place of `password`. The key of
+		// the Secret must be `POSTGRES_PASSWORD`.
+		passwordSecretRef?: name!: string
 
 		port: int & >0 & <=65535 | *5432
 

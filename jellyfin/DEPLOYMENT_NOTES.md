@@ -8,6 +8,22 @@ move.
 
 Follow [Move to catalog 5](https://open-platform-model.github.io/opmodel.dev/v1.5/docs/authoring/move-to-catalog-5/).
 
+### Keep the disk where it is (2.1.0 or newer)
+
+You do not have to move a disk. Name the claim that the instance has now, in the same step as the
+new version:
+
+```yaml
+storage:
+  config:
+    existingClaim: <instance>-jellyfin-config
+```
+
+The StatefulSet then mounts that claim as before, and the backup jobs that name it keep working.
+`size` and `storageClass` have no effect. OPM no longer creates or deletes the claim: keep
+`spec.dataPolicy` at `Keep` for the upgrade, so that the claim stays when it leaves the instance.
+Leave the setting out for a new instance. The rest of this section is for a move of the disk.
+
 ### Before the upgrade
 
 1. Use the `opm` CLI 1.5.0 or newer, and the controller 1.5.0 or newer where you use it.

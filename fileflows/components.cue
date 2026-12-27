@@ -32,10 +32,11 @@ import (
 // `cue export -e '#components'` all exit 0.
 //
 // The requirement is therefore enforced where it cannot be skipped: each node
-// container references #config.accessToken UNCONDITIONALLY (see the env block
-// below), so a node without a token fails to render, naming the field.
+// container references #config.accessToken unless accessTokenSecretRef names a
+// Secret (see the env block below), so a node with neither fails to render,
+// naming the field.
 //
-// Unconditional is also correct on the merits, not just convenient. The server
+// Requiring one is also correct on the merits, not just convenient. The server
 // always holds an AccessToken value; security being off only means it does not
 // check it. Sending one to a server that ignores it is harmless, so there is no
 // configuration where requiring it for a node costs anything — while omitting
@@ -96,7 +97,10 @@ import (
 			(name): {
 				"name":   name
 				readOnly: v.readOnly
-				if v.type == "pvc" {
+				if v.type == "pvc" if v.existingClaim != _|_ {
+					persistentClaimRef: name: v.existingClaim
+				}
+				if v.type == "pvc" if v.existingClaim == _|_ {
 					persistentClaim: {
 						size:       v.size
 						accessMode: "ReadWriteOnce"
@@ -863,9 +867,13 @@ import (
 							// The optional NodeRunnerCount is written from the
 							// hoisted guards above the spec block.
 
+							// NVIDIA_DRIVER_CAPABILITIES is conditionally set
+							// from component level — see the hoisted guards
+							// above the spec block.
+
 							// Sent as an x-token header when the node registers.
 							//
-							// ⚠ DELIBERATELY UNGUARDED. Wrapping this in
+							// ⚠ GUARDED ONLY BY THE SECRET, deliberately. Wrapping this in
 							// `if #config.accessToken != _|_` would render a
 							// tokenless node perfectly happily, and the only
 							// symptom would be a Running pod the server never
@@ -873,15 +881,16 @@ import (
 							// required for nodes — see the note at the top of
 							// this file for why the guard cannot live anywhere
 							// else.
-							AccessToken: {
-								name: "AccessToken"
-								// 0013: back to `from:` when the catalog regains an env secret path.
-								value: #config.accessToken
+							if #config.accessTokenSecretRef == _|_ {
+								AccessToken: {
+									name:  "AccessToken"
+									value: #config.accessToken
+								}
 							}
+						}
 
-							// NVIDIA_DRIVER_CAPABILITIES is conditionally set
-							// from component level — see the hoisted guards
-							// above the spec block.
+						if #config.accessTokenSecretRef != _|_ {
+							envFrom: [{secretRef: name: #config.accessTokenSecretRef.name}]
 						}
 
 						// resources (cpu/memory and GPU claims) are conditionally

@@ -1,7 +1,7 @@
 # Jellyfin — Stateful Media Server
 
 > **Upgrade from 1.x:** version 2.0.0 (`jacero.se/modules/jellyfin@v2`) needs catalog 5. Move the
-> disks before you take it. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
+> disks before you take it, or keep them with `existingClaim`. See [DEPLOYMENT_NOTES.md](DEPLOYMENT_NOTES.md).
 
 **Complexity:** Intermediate  
 **Workload Types:** `stateful` (StatefulSet)
