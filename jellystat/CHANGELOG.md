@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/emil-jacero/opm-modules/compare/modules/jellystat/v2.0.0...modules/jellystat/v2.1.0) (2026-12-27)
+
+
+### Features
+
+* keep the disk an instance has, and read secrets by reference ([#23](https://github.com/emil-jacero/opm-modules/issues/23)) ([6f521cb](https://github.com/emil-jacero/opm-modules/commit/6f521cb034bca9ff450cf5b5d36a03b021659cc6))
+
 ## [2.0.0](https://github.com/emil-jacero/opm-modules/compare/modules/jellystat/v1.1.1...modules/jellystat/v2.0.0) (2026-12-26)
 
 
