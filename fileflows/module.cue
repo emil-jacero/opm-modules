@@ -59,8 +59,14 @@ metadata: {
 	type:          "pvc" | "emptyDir" | "nfs"
 	size?:         string // required when type == "pvc"
 	storageClass?: string // optional, only used when type == "pvc"
-	server?:       string // required when type == "nfs"
-	path?:         string // required when type == "nfs"
+
+	// Only used when type == "pvc". Mounts this claim, which exists already, instead of a claim of
+	// its own: `size` and `storageClass` then have no effect, and OPM neither creates nor deletes
+	// the claim. For an instance that keeps the disk it had before version 2.
+	existingClaim?: string
+
+	server?: string // required when type == "nfs"
+	path?:   string // required when type == "nfs"
 
 	// Mount read-only. Applied to BOTH the volume source and the container's
 	// volumeMount — setting only the mount leaves the volume itself writable to
@@ -382,6 +388,10 @@ metadata: {
 	// node UI reads "Optional Access Token".
 	// 0013: becomes c.#Secret when core ships it; plain string until then.
 	accessToken?: string
+
+	// Read the token from a Secret that exists already, in place of `accessToken`, so that it does
+	// not stand in the pod spec. The key of the Secret must be `AccessToken`.
+	accessTokenSecretRef?: name!: string
 
 	// Override the URL nodes dial. Almost never needed — the default is derived
 	// from the instance's own name and namespace, which is exactly where the

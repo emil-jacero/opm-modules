@@ -123,10 +123,14 @@ Define a `#storageVolume` struct in `module.cue` to give all volumes in a module
     type:          "pvc" | "emptyDir" | "nfs"
     size?:         string // required when type == "pvc"
     storageClass?: string // optional, only used when type == "pvc"
+    existingClaim?: string // only used when type == "pvc": mount this claim, make none
     server?:       string // required when type == "nfs"
     path?:         string // required when type == "nfs"
 }
 ```
+
+`existingClaim` renders as `persistentClaimRef`. With it an instance keeps the disk that it had
+before a claim changed its name, and OPM neither creates nor deletes the claim.
 
 Then use it in `#config.storage`, narrowing defaults per volume:
 
@@ -210,7 +214,10 @@ volumes: {
     for name, v in _allVolumes {
         (name): {
             "name": name
-            if v.type == "pvc" {
+            if v.type == "pvc" if v.existingClaim != _|_ {
+                persistentClaimRef: name: v.existingClaim
+            }
+            if v.type == "pvc" if v.existingClaim == _|_ {
                 persistentClaim: {
                     size: v.size
                     if v.storageClass != _|_ {
@@ -361,6 +368,23 @@ if #config.gpu.type == "nvidia" if #config.gpu.nvidia != _|_ {
 ```
 
 Chain multiple `if` conditions without `&&` — CUE evaluates them in sequence. This is idiomatic for checking a value type discriminant and then an optional sub-field.
+
+### A field that the catalog defaults too
+
+`expose: name:` has a default in the catalog. A reference to a `#config` field with another default
+leaves two defaults and no value, and the render fails with `missing value`. Interpolate it:
+
+```cue
+// jellystat/components.cue
+expose: name: "\(#config.database.bundled.serviceName)"
+```
+
+### A value from a Secret that exists
+
+The catalog has no reference to one key of a Secret. Take the name of the Secret in `#config`
+(`<field>SecretRef: name`), render `envFrom`, and leave the plain variable out. The key of the Secret
+must be the name of the variable. See `jwtSecretRef` in `jellystat` and `accessTokenSecretRef` in
+`fileflows`.
 
 ---
 

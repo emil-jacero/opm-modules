@@ -150,7 +150,10 @@ import (
 				volumes: config: {
 					name:     "config"
 					readOnly: false
-					if #config.storage.config.type == "pvc" {
+					if #config.storage.config.type == "pvc" if #config.storage.config.existingClaim != _|_ {
+						persistentClaimRef: name: #config.storage.config.existingClaim
+					}
+					if #config.storage.config.type == "pvc" if #config.storage.config.existingClaim == _|_ {
 						persistentClaim: {
 							size:       #config.storage.config.size
 							accessMode: "ReadWriteOnce"

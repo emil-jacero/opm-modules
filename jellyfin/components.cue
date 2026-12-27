@@ -404,7 +404,10 @@ import (
 							// this stays concrete and existing instances render
 							// exactly as before.
 							readOnly: v.readOnly
-							if v.type == "pvc" {
+							if v.type == "pvc" if v.existingClaim != _|_ {
+								persistentClaimRef: name: v.existingClaim
+							}
+							if v.type == "pvc" if v.existingClaim == _|_ {
 								// NOTE: #PersistentClaimSchema carries no readOnly, so a
 								// PVC-backed volume can only be made read-only at the
 								// MOUNT. Enough to stop this container writing; it does

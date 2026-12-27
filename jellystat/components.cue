@@ -23,6 +23,13 @@ _dbHost: [
 	#config.database.bundled.serviceName,
 ][0]
 
+// The Secrets whose keys the app reads as its environment. The bundled database reads only its
+// password, so it does not take this list.
+_envSecrets: [
+	if #config.jwtSecretRef != _|_ {secretRef: name: #config.jwtSecretRef.name},
+	if #config.database.passwordSecretRef != _|_ {secretRef: name: #config.database.passwordSecretRef.name},
+]
+
 // Upstream's own healthcheck endpoint, shifted under JS_BASE_URL when set —
 // with a base path the app mounts every route beneath it, so the unprefixed
 // path would 404 and the probes would kill a healthy pod.
@@ -106,6 +113,9 @@ _healthPath: [
 		if #config.httpRoute != _|_ if #config.httpRoute.gatewayRef != _|_ {
 			spec: httpRoute: gatewayRef: #config.httpRoute.gatewayRef
 		}
+		if len(_envSecrets) > 0 {
+			spec: statefulWorkload: container: envFrom: _envSecrets
+		}
 
 		spec: {
 			statefulWorkload: {
@@ -171,10 +181,11 @@ _healthPath: [
 							name:  "POSTGRES_USER"
 							value: #config.database.user
 						}
-						POSTGRES_PASSWORD: {
-							name: "POSTGRES_PASSWORD"
-							// 0013: back to `from:` when the catalog regains an env secret path.
-							value: #config.database.password
+						if #config.database.passwordSecretRef == _|_ {
+							POSTGRES_PASSWORD: {
+								name:  "POSTGRES_PASSWORD"
+								value: #config.database.password
+							}
 						}
 						POSTGRES_SSL_ENABLED: {
 							name:  "POSTGRES_SSL_ENABLED"
@@ -185,10 +196,11 @@ _healthPath: [
 							value: "\(#config.database.ssl.rejectUnauthorized)"
 						}
 
-						JWT_SECRET: {
-							name: "JWT_SECRET"
-							// 0013: back to `from:` when the catalog regains an env secret path.
-							value: #config.jwtSecret
+						if #config.jwtSecretRef == _|_ {
+							JWT_SECRET: {
+								name:  "JWT_SECRET"
+								value: #config.jwtSecret
+							}
 						}
 
 						// Media-server behaviour.
@@ -246,7 +258,10 @@ _healthPath: [
 				volumes: backup: {
 					name:     "backup"
 					readOnly: false
-					if #config.storage.backup.type == "pvc" {
+					if #config.storage.backup.type == "pvc" if #config.storage.backup.existingClaim != _|_ {
+						persistentClaimRef: name: #config.storage.backup.existingClaim
+					}
+					if #config.storage.backup.type == "pvc" if #config.storage.backup.existingClaim == _|_ {
 						persistentClaim: {
 							size:       #config.storage.backup.size
 							accessMode: "ReadWriteOnce"
@@ -302,6 +317,9 @@ _healthPath: [
 			if #config.database.bundled.resources != _|_ {
 				spec: statefulWorkload: container: resources: #config.database.bundled.resources
 			}
+			if #config.database.passwordSecretRef != _|_ {
+				spec: statefulWorkload: container: envFrom: [{secretRef: name: #config.database.passwordSecretRef.name}]
+			}
 
 			spec: {
 				// Run as the image's own postgres user (999) rather than
@@ -335,11 +353,13 @@ _healthPath: [
 								name:  "POSTGRES_USER"
 								value: #config.database.user
 							}
-							POSTGRES_PASSWORD: {
-								name: "POSTGRES_PASSWORD"
-								// 0013: back to `from:` when the catalog regains an env secret path.
-								value: #config.database.password
+							if #config.database.passwordSecretRef == _|_ {
+								POSTGRES_PASSWORD: {
+									name:  "POSTGRES_PASSWORD"
+									value: #config.database.password
+								}
 							}
+
 							// POSTGRES_DB is deliberately NOT set. The official
 							// image then creates a database named after
 							// POSTGRES_USER, which is the database Jellystat's
@@ -376,7 +396,10 @@ _healthPath: [
 					volumes: data: {
 						name:     "data"
 						readOnly: false
-						if #config.database.bundled.storage.type == "pvc" {
+						if #config.database.bundled.storage.type == "pvc" if #config.database.bundled.storage.existingClaim != _|_ {
+							persistentClaimRef: name: #config.database.bundled.storage.existingClaim
+						}
+						if #config.database.bundled.storage.type == "pvc" if #config.database.bundled.storage.existingClaim == _|_ {
 							persistentClaim: {
 								size:       #config.database.bundled.storage.size
 								accessMode: "ReadWriteOnce"
@@ -405,7 +428,9 @@ _healthPath: [
 				// instance prefix at build time. Also becomes the
 				// StatefulSet's governing serviceName.
 				expose: {
-					name: #config.database.bundled.serviceName
+					// Interpolated on purpose: the catalog gives this field a default of its own. Two
+					// different defaults leave no value, and the render fails with "missing value".
+					name: "\(#config.database.bundled.serviceName)"
 					ports: postgres: statefulWorkload.container.ports.postgres & {
 						exposedPort: #config.database.port
 					}
