@@ -375,11 +375,11 @@ metadata: {
 	// server's UI. Each node sends it as an `x-token` header
 	// (FileFlows.RemoteServices.dll) to register.
 	//
-	// ⚠ THE MODULE CANNOT SET THE SERVER SIDE. FileFlows.Server.dll reads no
-	// environment variable for this (only FF_EULA_ACCEPTED), so the value lives
-	// in the server's database and this field only hands a COPY to the nodes.
-	// The two must agree, and nothing here can check that: a wrong value is a
-	// silent "Failed to register node" in the node's log, not a build error.
+	// ⚠ THIS FIELD DOES NOT SET THE SERVER SIDE: it only hands a COPY to the
+	// nodes, and the server uses the value in its database. The two must agree,
+	// and nothing here can check that: a wrong value is a silent "Failed to
+	// register node" in the node's log, not a build error. accessTokenSecretRef
+	// below gives the same token to both.
 	//
 	// Optional at module level so an instance with no nodes needs no token —
 	// but REQUIRED once `nodes` is non-empty, which components.cue enforces.
@@ -391,6 +391,10 @@ metadata: {
 
 	// Read the token from a Secret that exists already, in place of `accessToken`, so that it does
 	// not stand in the pod spec. The key of the Secret must be `AccessToken`.
+	//
+	// The server reads the same Secret and prefers it to the token in its database (tried with
+	// FileFlows 26.12), so the two sides cannot differ. The token is then no longer changed in
+	// Settings -> Security. A pod reads the Secret at its start: restart server and nodes after a change.
 	accessTokenSecretRef?: name!: string
 
 	// Override the URL nodes dial. Almost never needed — the default is derived

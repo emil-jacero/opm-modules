@@ -336,6 +336,9 @@ producing a Running pod the server never sees.
 
 Better: `accessTokenSecretRef: {name: <secret>}` reads the token from a Secret that exists
 already, under the key `AccessToken`. The plain `accessToken` stands in the pod spec in clear.
+The server reads the same Secret (from 2.2.0, tried with FileFlows 26.12) and prefers it to the
+token of Settings → Security, so you type no token there. After a change of the Secret, restart the
+server and the nodes.
 
 ⚠ **The module cannot set the server side.** `FileFlows.Server.dll` reads no environment
 variable for this (only `FF_EULA_ACCEPTED`), so the value lives in the server's database and

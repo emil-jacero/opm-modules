@@ -1,5 +1,11 @@
 # fileflows deployment notes
 
+## Upgrade to 2.2.0 with `accessTokenSecretRef`
+
+The server reads the Secret too, and its token wins over the one in Settings → Security. Before the
+upgrade, make sure that the Secret holds the token that you want: a node outside of this instance
+that still uses another token can no longer register. The server restarts once.
+
 ## Upgrade from 1.x to 2.0.0 (catalog 5)
 
 Version 2.0.0 uses catalog 5. Each `pvc` disk of the StatefulSet gets another claim. You must move
