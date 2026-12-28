@@ -371,15 +371,14 @@ metadata: {
 	// without deleting the StatefulSet.
 	podMetadata?: tr.#PodMetadataSchema
 
-	// Settings -> Security -> Access Token, exactly as already typed into the
-	// server's UI. Each node sends it as an `x-token` header
+	// The Access Token of the server's UI, copied from there (in 26.12: the gear
+	// -> System -> Agents, which takes no typed token). Each node sends it as an `x-token` header
 	// (FileFlows.RemoteServices.dll) to register.
 	//
 	// ⚠ THIS FIELD DOES NOT SET THE SERVER SIDE: it only hands a COPY to the
 	// nodes, and the server uses the value in its database. The two must agree,
 	// and nothing here can check that: a wrong value is a silent "Failed to
-	// register node" in the node's log, not a build error. accessTokenSecretRef
-	// below gives the same token to both.
+	// register node" in the node's log, not a build error.
 	//
 	// Optional at module level so an instance with no nodes needs no token —
 	// but REQUIRED once `nodes` is non-empty, which components.cue enforces.
@@ -392,9 +391,10 @@ metadata: {
 	// Read the token from a Secret that exists already, in place of `accessToken`, so that it does
 	// not stand in the pod spec. The key of the Secret must be `AccessToken`.
 	//
-	// The server reads the same Secret and prefers it to the token in its database (tried with
-	// FileFlows 26.12), so the two sides cannot differ. The token is then no longer changed in
-	// Settings -> Security. A pod reads the Secret at its start: restart server and nodes after a change.
+	// ⚠ ONLY THE NODES READ IT. The server would take the variable too, but it writes its whole
+	// environment into its log at each start (seen with FileFlows 26.12), and the token with it.
+	// Copy the token from the server's page Agents into the Secret, and switch on "Agent Token
+	// Security" there: without that switch the server lets a node in with any token.
 	accessTokenSecretRef?: name!: string
 
 	// Override the URL nodes dial. Almost never needed — the default is derived
