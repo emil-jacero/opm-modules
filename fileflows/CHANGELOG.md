@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/emil-jacero/opm-modules/compare/modules/fileflows/v2.2.0...modules/fileflows/v2.2.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **fileflows:** give the access token only to the nodes ([#27](https://github.com/emil-jacero/opm-modules/issues/27)) ([877dbd1](https://github.com/emil-jacero/opm-modules/commit/877dbd131dd34f9f5d4cac2313b47bd652123af4))
+
 ## [2.2.0](https://github.com/emil-jacero/opm-modules/compare/modules/fileflows/v2.1.0...modules/fileflows/v2.2.0) (2026-12-28)
 
 

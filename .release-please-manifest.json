@@ -1,5 +1,5 @@
 {
-  "fileflows": "2.2.0",
+  "fileflows": "2.2.1",
   "intel_gpu_device_plugin": "1.2.0",
   "intel_gpu_exporter": "1.2.0",
   "jellyfin": "2.1.0",
