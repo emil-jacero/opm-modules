@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/emil-jacero/opm-modules/compare/modules/fileflows/v2.1.0...modules/fileflows/v2.2.0) (2026-12-28)
+
+
+### Features
+
+* **fileflows:** give the server its access token from the secret ([#25](https://github.com/emil-jacero/opm-modules/issues/25)) ([aa67a9b](https://github.com/emil-jacero/opm-modules/commit/aa67a9b3743b380d9979bc21b3f13b8e99e3f934))
+
 ## [2.1.0](https://github.com/emil-jacero/opm-modules/compare/modules/fileflows/v2.0.0...modules/fileflows/v2.1.0) (2026-12-27)
 
 
