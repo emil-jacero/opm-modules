@@ -288,12 +288,6 @@ import (
 			}
 		}
 
-		// The server takes its access token from the variable AccessToken, as a node
-		// does, and prefers it to the token in its database.
-		if #config.accessTokenSecretRef != _|_ {
-			spec: statefulWorkload: container: envFrom: [{secretRef: name: #config.accessTokenSecretRef.name}]
-		}
-
 		if #config.ffmpegInjection != _|_ {
 			// Built fresh rather than unified from _volumes, so readOnly can be
 			// true here without conflicting with the volume's own readOnly:

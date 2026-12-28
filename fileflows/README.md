@@ -233,7 +233,7 @@ spec:
 | `readinessFailureThreshold` | `3` | |
 | `terminationGracePeriodSeconds` | `300` | The unit of work is a transcode, not a request |
 | `podScheduling` / `podMetadata` | *(unset)* | Passed through to the catalog schemas |
-| `accessToken` | *(unset)* | Required once `nodes` is non-empty. Must match Settings → Security |
+| `accessToken` | *(unset)* | Required once `nodes` is non-empty. Must match the server's page Agents |
 | `serverUrl` | derived from the instance | Override the URL nodes dial; almost never needed |
 | `nodes` | `{}` | External processing nodes — see below |
 | `nodes.<key>.enabled` | `true` | `false` parks the pod and **releases its GPU** |
@@ -336,12 +336,13 @@ producing a Running pod the server never sees.
 
 Better: `accessTokenSecretRef: {name: <secret>}` reads the token from a Secret that exists
 already, under the key `AccessToken`. The plain `accessToken` stands in the pod spec in clear.
-The server reads the same Secret (from 2.2.0, tried with FileFlows 26.12) and prefers it to the
-token of Settings → Security, so you type no token there. After a change of the Secret, restart the
-server and the nodes.
+Only the nodes read it. The server makes the token: copy it from the gear → System → Agents into the
+Secret, and switch on "Agent Token Security" there. Without that switch the server lets a node in
+with any token.
 
-⚠ **The module cannot set the server side.** `FileFlows.Server.dll` reads no environment
-variable for this (only `FF_EULA_ACCEPTED`), so the value lives in the server's database and
+⚠ **The module does not set the server side.** The server would take the variable `AccessToken`,
+but it writes its whole environment into its log at each start (seen with FileFlows 26.12), and the
+token with it. Version 2.2.0 did that. So the value lives in the server's database and
 this field hands a *copy* to the nodes. The two must agree and nothing here can check that —
 a wrong value is a silent `Failed to register node` in the node's log.
 
